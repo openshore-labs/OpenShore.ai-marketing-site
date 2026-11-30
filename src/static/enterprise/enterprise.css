@@ -709,9 +709,9 @@ main, .ent-top, .ent-foot {
 .ent-btn-meta { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 6px; background: var(--sea-soft); color: var(--sea); }
 
 /* ---- Connections and setup, the CFO and founder lines (2026-11-18) ---- */
-.ent-setup { margin-top: 8px; border-radius: 18px; padding: 22px 24px; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
+.ent-setup { margin-top: 8px; border-radius: 18px; padding: 22px 24px; background: var(--raised); color: var(--ink); border: 1px solid var(--rule); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
 .ent-setup-k { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
-.ent-setup-t { font-size: 16.5px; line-height: 1.55; color: #d5dcdc; }
+.ent-setup-t { font-size: 16.5px; line-height: 1.55; color: var(--ink-soft); }
 
 .ent-cfo, .ent-founder-line { max-width: 70ch; font-size: 16.5px; line-height: 1.55; color: #d5dcdc; }
 .ent-cfo b { color: var(--paper); font-weight: 650; }
