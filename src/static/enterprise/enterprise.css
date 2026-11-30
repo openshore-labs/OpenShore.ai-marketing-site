@@ -712,6 +712,7 @@ main, .ent-top, .ent-foot {
 .ent-setup { margin-top: 8px; border-radius: 18px; padding: 22px 24px; background: var(--raised); color: var(--ink); border: 1px solid var(--rule); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; max-width: 760px; }
 .ent-setup-k { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 .ent-setup-t { font-size: 16.5px; line-height: 1.55; color: var(--ink-soft); }
+.ent-setup .ent-checks { gap: 8px; margin-top: 6px; }
 
 .ent-cfo, .ent-founder-line { max-width: 70ch; font-size: 16.5px; line-height: 1.55; color: #d5dcdc; }
 .ent-cfo b { color: var(--paper); font-weight: 650; }
