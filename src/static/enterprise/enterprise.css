@@ -95,6 +95,9 @@ main, .ent-top, .ent-foot {
 .ent-card, .ent-worker { background: var(--raised); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 6px; }
 .ent-card h4, .ent-worker h4 { font-size: 18px; font-weight: 650; }
 .ent-card p, .ent-worker p { font-size: 15.5px; color: var(--ink-soft); }
+.ent-card ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ent-card li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); }
+.ent-card li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--sea); }
 
 .ent-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
 .ent-phases > li { background: var(--raised); border-radius: 16px; padding: 22px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 10px; }
