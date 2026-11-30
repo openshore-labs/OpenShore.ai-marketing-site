@@ -187,7 +187,10 @@ From a startup founder's recorded first visit:
   and the cursor hides only while the film plays and the mouse is still. These
   are hand patches to the exported film pages: if a film is re-exported,
   re-apply them (search for "The way out", and for "Embedded" for the
-  desktop window mode).
+  desktop window mode, and for "Phones and tablets (LITE) stream the song":
+  on a phone the soundtrack plays through the `<audio>` element instead of
+  being decoded for Web Audio, which held 120 MB and more and made iOS
+  Safari close the page).
 - **The hero.** On a laptop the turning ring stands to the right of the
   headline (`.ent-hero-top`), so the film shows in the first screen; on a
   phone it stays above. Under the film, a static "Become a design partner"
