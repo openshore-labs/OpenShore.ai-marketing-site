@@ -1,0 +1,39 @@
+---
+layout: ent-layout.njk
+permalink: /studio/
+pageTitle: "Studio · OpenShore"
+pageDescription: "OpenShore Studio is where invited domain experts build the agents that work inside OpenShore. Open by invitation."
+---
+{#- OpenShore Studio's landing (founder, 2026-11-30). Studio itself runs at
+    studio.openshore.ai (its own host, so its sign-in and passkeys stay
+    there); this page says what it is and links to its sign-in. Every line
+    here matches what Studio does today. -#}
+{%- set contact = site.enterpriseContact -%}
+      <section class="ent-hero ent-hero--tight">
+        <h1>OpenShore Studio</h1>
+        <p class="ent-lede">Where invited domain experts build the agents that work inside OpenShore.</p>
+        <div class="ent-actions">
+          <a class="ent-btn ent-btn--primary" href="https://studio.openshore.ai/sign-in">Sign in to Studio</a>
+        </div>
+        <p class="ent-note">Studio is open by invitation. If you were invited, sign in with the email address your invitation went to.</p>
+      </section>
+
+      <article class="ent-doc">
+        <h2>Apply</h2>
+        <p>Tell us about your expertise. Paste in how you work, in your own words, and Studio drafts your profile from it; nothing is added until you say yes to it. A few screening questions follow, and the Studio team reviews your application.</p>
+
+        <h2>Build your agent</h2>
+        <p>Give it your knowledge, the recurring work it does for a company, the apps it reads, and the checks a correct result must pass, written in your own words. Then try it on a sample company and see what it would deliver, before anyone else does.</p>
+
+        <h2>Publish and improve</h2>
+        <p>The Studio team reviews each agent's first version. After that you publish updates yourself, with release notes, a full version history and a way back to any earlier version.</p>
+
+        <h2>See how it lands</h2>
+        <p>Once companies use your agent in OpenShore, those that choose to share usage report back how it is used, and you read the comments people choose to share with you.</p>
+
+        <h2>Private by default</h2>
+        <p>What you write about how you work, your screening answers, your private portfolio items and your agent's knowledge stay private. The Studio team can open them once you apply, and every time they do it is listed on your Privacy page.</p>
+
+        <h2>Want to build with us?</h2>
+        <p>Studio is invitation only for now. To talk about building an agent from your expertise, write to <a href="mailto:{{ contact }}?subject={{ 'OpenShore Studio' | urlencode }}">{{ contact }}</a>.</p>
+      </article>
