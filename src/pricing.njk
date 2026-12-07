@@ -28,16 +28,16 @@ pageDescription: "No seat taxes: a flat price for your workspace by team size, $
         </ul>
         <h4 class="ent-price-h">Expert Agents</h4>
         <ul class="ent-price" role="list">
-          <li><span class="ent-price-k"><b>Each Expert Agent</b></span><span class="ent-price-v">$500<small>a month</small></span></li>
+          <li><div class="ent-price-k"><b>Each Expert Agent</b><ul class="ent-checks" role="list"><li>Sales Ops, Finance, Planning, Supply Chain or Analytics</li><li>Built by people who have done the job</li><li>Works inside your connected business apps</li></ul></div><span class="ent-price-v">$500<small>a month</small></span></li>
         </ul>
         <h4 class="ent-price-h">Your AI and storage</h4>
         <ul class="ent-price" role="list">
-          <li><span class="ent-price-k"><b>Your models and storage</b></span><span class="ent-price-v">At cost</span></li>
+          <li><div class="ent-price-k"><b>Your models and storage</b><ul class="ent-checks" role="list"><li>Your own keys for Claude, OpenAI, Gemini or a local model</li><li>Your own Git and cloud storage</li><li>Billed by your provider, never marked up</li></ul></div><span class="ent-price-v">At cost</span></li>
         </ul>
         <h4 class="ent-price-h">Onboarding and setup</h4>
         <ul class="ent-price" role="list">
-          <li><span class="ent-price-k"><b>Self-Service Setup</b></span><span class="ent-price-v">Free</span></li>
-          <li><span class="ent-price-k"><b>Dedicated 2-Week Backend Setup</b></span><span class="ent-price-v">{{ pilot.setupFee }}<small>one time</small></span></li>
+          <li><div class="ent-price-k"><b>Self-Service Setup</b><ul class="ent-checks" role="list"><li>For teams with a CTO or technical lead</li><li>Connect your keys, Git and apps yourself</li><li>Direct support from our technical team</li></ul></div><span class="ent-price-v">Free</span></li>
+          <li><div class="ent-price-k"><b>Dedicated 2-Week Backend Setup</b><ul class="ent-checks" role="list"><li>For teams without in-house engineers</li><li>Two weeks mapping your data and wiring your apps</li><li>Your first agents configured with you</li>{% if pilot.open %}<li><a href="#design-partners">Waived for our first {{ pilot.spots }} Design Partners</a>{% if pilot.showCount %} ({{ pilot.left }} of {{ pilot.spots }} left){% endif %}</li>{% endif %}</ul></div><span class="ent-price-v">{{ pilot.setupFee }}<small>one time</small></span></li>
         </ul>
         <p class="ent-note">Pay a year ahead and your price is locked for two years. <a href="#design-partners">Design partners</a> start with a 90-day pilot with no monthly fee{% if pilot.open %} and, for the first {{ pilot.spots }}, no setup fee{% endif %}, and lock the agent price for two years.</p>
         </div>
