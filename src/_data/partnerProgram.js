@@ -8,9 +8,12 @@
 // count come from pilot.js, so the PDF says what the site says.
 import pilot from "./pilot.js";
 
+// Setup has two paths since 2026-12-07 (founder): Self-Service, free, or the
+// Dedicated 2-Week Backend Setup at the setup fee, which is no longer credited
+// against the first year.
 const freeSetup = pilot.open
-  ? `No setup fee if you are one of the first ${pilot.spots} design partners, whether you stay or leave. After that, the ${pilot.setupFee} setup is paid when we install and credited against your first year if you stay`
-  : `Your ${pilot.setupFee} setup, paid when we install, credited against your first year if you stay. If you leave at day 90, it covers the setup work`;
+  ? `Our Dedicated 2-Week Backend Setup at no charge if you are one of the first ${pilot.spots} design partners, whether you stay or leave. After that it is ${pilot.setupFee} once, or set up yourself for free with our support`
+  : `Setup your way: our Dedicated 2-Week Backend Setup at ${pilot.setupFee} once, or Self-Service Setup for free, with direct support for your technical team`;
 
 export default {
   title: "Design Partner Program",
@@ -22,7 +25,7 @@ export default {
     ["90-day pilot", "no monthly fee"],
     pilot.open
       ? ["No setup fee", `for the first ${pilot.spots} design partners`]
-      : [`${pilot.setupFee} setup, once`, "credited back if you stay"],
+      : ["Setup your way", `free self-service, or ${pilot.setupFee} dedicated`],
     ["At day 90", "lock today’s price for two years, or walk away"],
     ["In return", "you help us shape it"],
   ],
@@ -64,13 +67,16 @@ export default {
     "Turn our access off, or leave, any time. Your data stays in your cloud",
   ],
 
-  // After the pilot: the list prices from Pricing.
+  // After the pilot: the list prices from Pricing (founder, 2026-12-07: flat
+  // workspace brackets, two setup paths, Outcome Services off the list).
   prices: [
-    ["Workspace", "Free for up to 10 people. From 11 on, everyone is billed.", "$8 a person / month"],
-    ["Each Expert Agent", "Sales ops, Finance, Planning, Supply chain or Analytics, one per part of the business. Locked for two years for design partners.", "$500 a month"],
-    ["Setup", pilot.open ? `Paid once. Free for the first ${pilot.spots} design partners.` : "Paid once, credited against the first year.", `${pilot.setupFee} one time`],
-    ["Your AI", "Runs on your own model keys, billed by your provider. We never mark it up.", "At cost"],
-    ["Outcome Services*", "Ticketing, triage and more. Not active yet: in development with design partners.", "Variable"],
+    ["Workspace · Starter, up to 15 people", "Full multiplayer chat, BYOK models, app connectors, and self-service setup with technical support.", "$0 a month"],
+    ["Workspace · Growth, 16–50 people", "Flat rate for your entire team as you grow.", "$249 a month"],
+    ["Workspace · Scale, 51–150 people", "Flat rate with priority support, longer audit log retention with rollback, and custom security controls. Over 150 people, contact us.", "$699 a month"],
+    ["Each Expert Agent", "Vetted domain specialists (Sales Ops, Finance, Planning, Supply Chain, Analytics) built by real operators. Locked for two years for design partners.", "$500 a month"],
+    ["Your AI and storage", "Your own model API keys and your own Git and cloud storage, billed directly by your provider. We never mark it up.", "At cost"],
+    ["Self-Service Setup", "Have a CTO or technical lead? Wire it up yourself, with direct support for your technical team.", "Free"],
+    ["Dedicated 2-Week Backend Setup", pilot.open ? `We map your schemas, wire your backend apps and configure your first agents. Waived for our first ${pilot.spots} Design Partners.` : "We map your schemas, wire your backend apps and configure your first agents.", `${pilot.setupFee} one time`],
   ],
 
   founder: "Built by Jack Bigelow, who spent more than 15 years in operations, the last 10 building the revenue operations, planning and AI systems behind businesses as large as $200B at Amazon, AWS and Microsoft.",

@@ -2,7 +2,7 @@
 layout: ent-layout.njk
 permalink: /pricing/
 pageTitle: "Pricing · OpenShore"
-pageDescription: "Simple pricing, sized to your team: the workspace per person, each AI agent per month, a one-time setup, and your AI on your own model keys at cost."
+pageDescription: "No seat taxes: a flat price for your workspace by team size, $500 a month for each Expert Agent, your AI and storage at cost, and setup you can do yourself for free or hand to us."
 ---
 {#- Pricing (founder, 2026-11-19): its own tab, moved from the home page word
     for word. Business buyers name pricing as the information they need most
@@ -11,20 +11,34 @@ pageDescription: "Simple pricing, sized to your team: the workspace per person, 
     the foot, and nowhere else. -#}
       <section class="ent-sec ent-sec--first" aria-labelledby="price-h">
         <h1 class="ent-eyebrow" id="price-h">Pricing</h1>
-        <h3 class="ent-h">$8 a person. $500 an agent.</h3>
-        {#- The price list alone (founder, 2026-11-24): a cold read found the
-            calculator beside it confusing (a slider for people, buttons for
-            agents) and the two said the same thing twice. -#}
+        <h3 class="ent-h">No seat taxes. Pay for your workspace size and the agents you hire.</h3>
+        {#- Flat workspace brackets and two setup paths (founder, 2026-12-07),
+            replacing $8 a person (free up to 10) and the one setup fee for
+            everyone. Outcome Services left the price list the same day, so
+            the page shows only what is live. Every tier keeps the audit log
+            (Security tab); Scale adds longer retention and rollback. -#}
         <div class="ent-price-wrap">
+        <h4 class="ent-price-h">Workspace</h4>
         <ul class="ent-price" role="list">
-          <li><span class="ent-price-k"><b>Workspace</b><span>Free for up to 10 people. From 11 on, everyone is billed.</span></span><span class="ent-price-v">$8<small>a person / month</small></span></li>
-          <li><span class="ent-price-k"><b>Each Expert Agent</b><span>Sales ops, Finance, Planning, Supply chain or Analytics. One per part of the business.</span></span><span class="ent-price-v">$500<small>a month</small></span></li>
-          <li><span class="ent-price-k"><b>Setup</b><span>Paid once.{% if pilot.open %} <a href="#design-partners">Free for the first {{ pilot.spots }} design partners</a>{% if pilot.showCount %} ({{ pilot.left }} of {{ pilot.spots }} left){% endif %}.{% endif %}</span></span><span class="ent-price-v">{{ pilot.setupFee }}<small>one time</small></span></li>
-          <li><span class="ent-price-k"><b>Your AI</b><span>Runs on your own model keys, billed by your provider. We never mark it up.</span></span><span class="ent-price-v">At cost</span></li>
-          <li class="ent-price-opt"><span class="ent-price-k"><b>Outcome Services*</b><span>Ticketing and triage.</span></span><span class="ent-price-v">Variable<small>not active yet</small></span></li>
+          <li><span class="ent-price-k"><b>Starter · Up to 15 people</b><span>Full multiplayer chat, BYOK models, app connectors, and self-service setup with technical support.</span></span><span class="ent-price-v">$0<small>a month</small></span></li>
+          <li><span class="ent-price-k"><b>Growth · 16–50 people</b><span>Flat rate for your entire team as you grow.</span></span><span class="ent-price-v">$249<small>a month</small></span></li>
+          <li><span class="ent-price-k"><b>Scale · 51–150 people</b><span>Flat rate with priority support, longer audit log retention with rollback, and custom security controls.</span></span><span class="ent-price-v">$699<small>a month</small></span></li>
+          <li><span class="ent-price-k"><b>More than 150 people</b><span><a href="mailto:{{ site.enterpriseContact }}?subject={{ 'OpenShore pricing for 150+ people' | urlencode }}">Contact us</a> for a price that fits your team.</span></span><span class="ent-price-v">Custom</span></li>
         </ul>
-        <p class="ent-note ent-price-fn">*Outcome Services are not active yet. We are building them with design partners, and there is no price to pay today. If you opt in once they open, you will pay for each outcome, like a resolved ticket, on top of the lines above. <a href="mailto:{{ site.enterpriseContact }}?subject={{ 'Outcome Services: OpenShore' | urlencode }}">Ask if we can set one up for you</a>.</p>
-        <p class="ent-note"><a href="#design-partners">Design partners</a> start with a 90-day pilot with no monthly fee{% if pilot.open %} and, for the first {{ pilot.spots }}, no setup fee{% endif %}, and lock the agent price for two years.</p>
+        <h4 class="ent-price-h">Expert Agents</h4>
+        <ul class="ent-price" role="list">
+          <li><span class="ent-price-k"><b>Each Expert Agent</b><span>Vetted domain specialists (Sales Ops, Finance, Planning, Supply Chain, Analytics) built by real operators and wired directly into your connected business apps.</span></span><span class="ent-price-v">$500<small>a month</small></span></li>
+        </ul>
+        <h4 class="ent-price-h">Your AI and storage</h4>
+        <ul class="ent-price" role="list">
+          <li><span class="ent-price-k"><b>Your models and storage</b><span>Bring your own model API keys (Claude, OpenAI, Gemini, or local endpoints) and your own Git and cloud storage. Billed directly by your provider. We never mark it up.</span></span><span class="ent-price-v">At cost</span></li>
+        </ul>
+        <h4 class="ent-price-h">Onboarding and setup</h4>
+        <ul class="ent-price" role="list">
+          <li><span class="ent-price-k"><b>Self-Service Setup</b><span>Have a CTO or technical lead? Wire up your keys, Git, and app connectors yourself, and we’ll provide direct support to your technical team.</span></span><span class="ent-price-v">Free</span></li>
+          <li><span class="ent-price-k"><b>Dedicated 2-Week Backend Setup</b><span>Don’t have an internal technical team? We spend two dedicated weeks mapping your schemas, wiring your backend apps, and configuring your first agent harnesses.{% if pilot.open %} <a href="#design-partners">Waived for our first {{ pilot.spots }} Design Partners</a>{% if pilot.showCount %} ({{ pilot.left }} of {{ pilot.spots }} left){% endif %}.{% endif %}</span></span><span class="ent-price-v">{{ pilot.setupFee }}<small>one time</small></span></li>
+        </ul>
+        <p class="ent-note">Pay a year ahead and your price is locked for two years. <a href="#design-partners">Design partners</a> start with a 90-day pilot with no monthly fee{% if pilot.open %} and, for the first {{ pilot.spots }}, no setup fee{% endif %}, and lock the agent price for two years.</p>
         </div>
       </section>
 
