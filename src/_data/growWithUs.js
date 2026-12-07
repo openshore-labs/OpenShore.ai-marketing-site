@@ -29,7 +29,9 @@ export default {
   // turn as one flywheel. Each keeps its tie-breaking line (decides) from the
   // plan, not shown on the site (founder, 2026-11-17). Working as one was
   // rewritten as a belief about people and AI and moved above Private by
-  // default (founder, 2026-11-17).
+  // default (founder, 2026-11-17). Private by default became Protect every
+  // customer, rewritten to the others' shape around security and privacy
+  // (founder, 2026-12-07).
   principlesTitle: "Growth Principles",
   principlesLede:
     "Six principles guide every decision at OpenShore, from what we build to who we hire. Each one starts with the customer and feeds the next, so together they turn a flywheel of continuous growth, for our customers and for us.",
@@ -60,8 +62,8 @@ export default {
       decides: "When a feature trades team autonomy against founder visibility, we redesign it until it gives both.",
     },
     {
-      title: "Private by default.",
-      body: "Some customers lead with privacy, and others haven’t thought about where their customer data goes. Both get the same high bar. Their data stays in their own cloud with their keys, nothing moves without their yes, and every action is in plain view. The strictest setting is the default, so the customer who doesn’t ask is protected too.",
+      title: "Protect every customer.",
+      body: "We put security and privacy first in everything we build. Each customer’s data stays in their own cloud under their own keys, nothing moves without their approval and every action is in plain view, so they can trust us with the work that matters most.",
       decides: "When convenience and protection conflict, we protect the customer’s business.",
     },
   ],
