@@ -24,7 +24,7 @@ export default {
   glance: [
     ["90-day pilot", "no monthly fee"],
     pilot.open
-      ? ["No setup fee", `for the first ${pilot.spots} design partners`]
+      ? ["Complimentary setup", `for the first ${pilot.spots} design partners`]
       : ["Setup your way", `free self-service, or ${pilot.setupFee} dedicated`],
     ["At day 90", "lock today’s price for two years, or walk away"],
     ["In return", "you help us shape it"],
