@@ -36,22 +36,22 @@ export default {
   principles: [
     {
       title: "Embrace the energy. Harness it.",
-      body: "Every business runs on the passion of the people building it: the energy, risk, and belief they pour into building something new. We get to be in it with them. Whether it’s a bootstrapped startup or a scaling enterprise, we stay curious about what drives each customer, we feel it, and we harness it into the work. Their energy feeds ours, and we carry it to the next customer.",
+      body: "Every business runs on the passion of the people building it: the energy, risk, and belief they pour into building something new. Whether it’s a bootstrapped startup or a scaling enterprise, we stay curious about what drives each customer, we feel it, and we harness it into the work.",
       decides: "We learn what drives a customer before we suggest how their business should work.",
     },
     {
       title: "Build together.",
-      body: "We build as one team, and every customer is part of it. We stay close to each one, treat them as a design partner and build tight feedback loops, so what we deliver is exactly what their business needs. Once a solution has proven itself, we find the customers who share that need and scale it to them. No two businesses are alike, but every success becomes a standard we can share with the next.",
+      body: "We build as one team, and every customer is part of it. We stay close to each one, treat them as a design partner and build tight feedback loops, so what we deliver is exactly what their business needs.",
       decides: "When we’re unsure, we test it with a customer before we build it for everyone.",
     },
     {
       title: "Be creative.",
-      body: "We make it a priority to think deeply and have fun doing it. Our creative spirit gives what we deliver an identity no one can replicate. Every new solution feeds the energy and fulfillment in our work. That energy is magnetic, and it builds a deep sense of ownership in everything we make. Our customers feel it.",
+      body: "We make it a priority to think deeply and have fun doing it. Our creative spirit gives what we deliver an identity no one can replicate. That energy is magnetic, and it builds a deep sense of ownership in everything we make. Our customers feel it.",
       decides: "We don’t ship it until we’re proud of it and it carries our stamp.",
     },
     {
       title: "Build for choice.",
-      body: "We never lock a customer into one provider. We integrate the best options for each customer and keep their context, connectors and keys in one place, so they can switch a model or provider without dropping the work they’ve started. As their needs change, they choose what to optimize: cost, service or security.",
+      body: "We never lock a customer into one provider. We integrate the best options for each customer and keep their context, connectors and keys in one place, so they can switch a model or provider without dropping the work they’ve started.",
       decides: "Before anything ships, we ask whether it keeps the customer free to change their mind.",
     },
     {
