@@ -1143,3 +1143,7 @@ html { scroll-padding-top: 64px; }
 .ent-listing-by b { color: var(--ink); font-weight: 600; }
 .ent-listing-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 650; letter-spacing: 0.04em; }
 @media (max-width: 440px) { .ent-listing-card { padding: 18px; } .ent-listing-top { gap: 12px; } }
+/* Studio's steps as check lists (founder, 2026-12-09), sized to the cards. */
+.ent-studio-steps .ent-checks { margin: 0; padding: 0; gap: 7px; font-size: 15.5px; line-height: 1.45; }
+.ent-studio-steps .ent-checks li { padding-left: 24px; }
+.ent-studio-steps .ent-checks li::before { left: 2px; width: 10px; height: 5.5px; border-left-width: 2px; border-bottom-width: 2px; }
