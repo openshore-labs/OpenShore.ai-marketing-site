@@ -2,38 +2,125 @@
 layout: ent-layout.njk
 permalink: /studio/
 pageTitle: "Studio · OpenShore"
-pageDescription: "OpenShore Studio is where invited domain experts build the agents that work inside OpenShore. Open by invitation."
+pageDescription: "OpenShore Studio is where creators turn their expertise into agents that work inside OpenShore for businesses. Open by request, reviewed by the Studio team."
 ---
-{#- OpenShore Studio's landing (founder, 2026-11-30). Studio itself runs at
+{#- OpenShore Studio's landing (founder, 2026-11-30), rewritten for
+    prospective creators (founder, 2026-12-09). On this site they are
+    "creators"; Studio's own app still says expert. Studio runs at
     studio.openshore.ai (its own host, so its sign-in and passkeys stay
-    there); this page says what it is and links to its sign-in. Every line
-    here matches what Studio does today. -#}
-{%- set contact = site.enterpriseContact -%}
+    there). Request to join opens its sign-in titled for someone asking to
+    join (?intent=apply); the request itself works the same either way.
+    Every line here matches what Studio does today. The marketplace is NOT
+    open yet: the section says so, and its listing is an invented example.
+    No dates, prices, payouts or numbers. -#}
+{%- set studio = "https://studio.openshore.ai/sign-in" -%}
       <section class="ent-hero ent-hero--tight">
         <h1>OpenShore Studio</h1>
-        <p class="ent-lede">Where invited domain experts build the agents that work inside OpenShore.</p>
+        <p class="ent-lede">Where creators turn their expertise into agents that work inside OpenShore for businesses.</p>
         <div class="ent-actions">
-          <a class="ent-btn ent-btn--primary" href="https://studio.openshore.ai/sign-in">Sign in to Studio</a>
+          <a class="ent-btn ent-btn--primary" href="{{ studio }}?intent=apply">Request to join</a>
+          <a class="ent-btn" href="{{ studio }}">Sign in</a>
         </div>
-        <p class="ent-note">Studio is open by invitation. If you were invited, sign in with the email address your invitation went to.</p>
+        <p class="ent-note">Studio is open by request. The Studio team reviews each one.</p>
       </section>
 
-      <article class="ent-doc">
-        <h2>Apply</h2>
-        <p>Tell us about your expertise. Paste in how you work, in your own words, and Studio drafts your profile from it; nothing is added until you say yes to it. A few screening questions follow, and the Studio team reviews your application.</p>
+      <section class="ent-sec" aria-labelledby="how-h">
+        <h2 class="ent-eyebrow" id="how-h">How it works</h2>
+        <h3 class="ent-h">From what you know to an agent that does the work.</h3>
+        <ol class="ent-phases ent-phases--light ent-studio-steps" role="list">
+          <li>
+            <span class="ent-step">1 · Request to join</span>
+            <h4>Tell us about your work.</h4>
+            <p>Enter your email at Studio, confirm it from the link we send, then tell us what you do, for whom, and the tools you use. The Studio team replies by email.</p>
+          </li>
+          <li>
+            <span class="ent-step">2 · Apply</span>
+            <h4>Your profile, drafted from your words.</h4>
+            <p>Paste in how you work, in your own words, and Studio drafts your profile from it; nothing is added until you say yes to it. A few screening questions follow, and the Studio team reviews your application.</p>
+          </li>
+          <li>
+            <span class="ent-step">3 · Build your agent</span>
+            <h4>Your knowledge, your checks.</h4>
+            <p>Give it your knowledge, the recurring work it does for a company, the apps it reads, and the checks a correct result must pass, written in your own words.</p>
+          </li>
+          <li>
+            <span class="ent-step">4 · Try it</span>
+            <h4>On a sample company first.</h4>
+            <p>Run your agent on a sample company and see what it would deliver, and which of your checks it passed, before anyone else does.</p>
+          </li>
+          <li>
+            <span class="ent-step">5 · Publish and improve</span>
+            <h4>You ship the updates.</h4>
+            <p>The Studio team reviews each agent's first version. After that you publish updates yourself, with release notes, a full version history and a way back to any earlier version.</p>
+          </li>
+          <li>
+            <span class="ent-step">6 · See how it lands</span>
+            <h4>Hear from the companies using it.</h4>
+            <p>Once companies use your agent in OpenShore, those that choose to share usage report back how it is used, and you read the comments people choose to share with you.</p>
+          </li>
+        </ol>
+      </section>
 
-        <h2>Build your agent</h2>
-        <p>Give it your knowledge, the recurring work it does for a company, the apps it reads, and the checks a correct result must pass, written in your own words. Then try it on a sample company and see what it would deliver, before anyone else does.</p>
+      <section class="ent-sec" aria-labelledby="private-h">
+        <h2 class="ent-eyebrow" id="private-h">Private by default</h2>
+        <h3 class="ent-h">Your expertise stays yours.</h3>
+        <p class="ent-body">What you write about how you work, your screening answers, your private portfolio items and your agent's knowledge stay private. The Studio team can open them once you apply, and every time they do it is listed on your Privacy page.</p>
+      </section>
 
-        <h2>Publish and improve</h2>
-        <p>The Studio team reviews each agent's first version. After that you publish updates yourself, with release notes, a full version history and a way back to any earlier version.</p>
+      {#- The public marketplace, as an overview (founder, 2026-12-09). It is
+          in development and not open: the badge and the line say so. The
+          card is a static sketch in HTML and CSS with an invented creator
+          and agent, labeled as an illustration; its apps are from Studio's
+          own catalog. -#}
+      <section class="ent-sec" aria-labelledby="market-h">
+        <div class="ent-studio-head">
+          <h2 class="ent-eyebrow" id="market-h">The marketplace</h2>
+          <span class="ent-tag">In development</span>
+        </div>
+        <h3 class="ent-h">Where businesses will find your agent.</h3>
+        <p class="ent-body">Businesses will browse agents built by creators and add them to OpenShore. Each listing shows what the agent does, the apps it reads, and the creator behind it.</p>
+        <p class="ent-note">The marketplace is not open yet. The listing below is an illustration, with an invented creator and agent.</p>
 
-        <h2>See how it lands</h2>
-        <p>Once companies use your agent in OpenShore, those that choose to share usage report back how it is used, and you read the comments people choose to share with you.</p>
+        <figure class="ent-listing" aria-label="An illustration of a marketplace listing">
+          <div class="ent-listing-card">
+            <div class="ent-listing-top">
+              <span class="ent-listing-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 8.5 12 13l8-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <div class="ent-listing-name">
+                <h4>Shelf Steady</h4>
+                <p>Keeps stock counts and reorders in step with what sells.</p>
+              </div>
+              <span class="ent-tag">Example</span>
+            </div>
+            <div class="ent-listing-part">
+              <p class="ent-listing-k">What it does</p>
+              <ul>
+                <li>Flags items likely to run out before the next delivery</li>
+                <li>Drafts reorders for a person to approve</li>
+                <li>Sends a weekly note on slow movers</li>
+              </ul>
+            </div>
+            <div class="ent-listing-part">
+              <p class="ent-listing-k">Apps it reads</p>
+              <ul class="ent-listing-apps" role="list">
+                <li>Shopify</li>
+                <li>QuickBooks Online</li>
+                <li>ShipBob</li>
+              </ul>
+            </div>
+            <div class="ent-listing-by">
+              <span class="ent-listing-avatar" aria-hidden="true">MH</span>
+              <span><b>Maren Holt</b> · Inventory planner for independent retailers</span>
+            </div>
+          </div>
+          <figcaption class="ent-note">An illustration. Not a real agent or creator.</figcaption>
+        </figure>
+      </section>
 
-        <h2>Private by default</h2>
-        <p>What you write about how you work, your screening answers, your private portfolio items and your agent's knowledge stay private. The Studio team can open them once you apply, and every time they do it is listed on your Privacy page.</p>
-
-        <h2>Want to build with us?</h2>
-        <p>Studio is invitation only for now. To talk about building an agent from your expertise, write to <a href="mailto:{{ contact }}?subject={{ 'OpenShore Studio' | urlencode }}">{{ contact }}</a>.</p>
-      </article>
+      <section class="ent-sec ent-sec--last" aria-labelledby="join-h">
+        <h2 class="ent-h" id="join-h">Bring your expertise to Studio.</h2>
+        <p class="ent-body">Studio is open by request, reviewed by the Studio team.</p>
+        <div class="ent-actions">
+          <a class="ent-btn ent-btn--primary" href="{{ studio }}?intent=apply">Request to join</a>
+          <a class="ent-btn" href="{{ studio }}">Sign in</a>
+        </div>
+      </section>

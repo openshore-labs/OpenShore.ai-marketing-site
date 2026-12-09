@@ -23,8 +23,9 @@ The founder repositioned the site on 2026-11-16:
   About page; the old pages under it 301 to `/os-code/`. `/enterprise/` 301s to `/`;
   the platform page, the tour and the promo film keep their addresses.
 - Under the Enterprise header sit the tabs (`src/_data/entTabs.js`):
-  **Overview** (`/`), **Product Tour** (the platform page, public since 2026-11-20),
-  **Pricing**, **Security** and **About** (`/about/`, `src/about.njk`;
+  **Overview** (`/`), **Platform** (the platform page, public since 2026-11-20;
+  "Product Tour" until 2026-12-09), **Studio** (`/studio/`, for creators, since
+  2026-12-09), **Pricing**, **Security** and **About** (`/about/`, `src/about.njk`;
   `/grow-with-us/` 301s to it). The Worker's old sign-in
   page (unrouted since 2026-11-20) draws the same tabs. About reads its words from
   `src/_data/growWithUs.js`: the mission, the principles from the business

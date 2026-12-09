@@ -211,7 +211,8 @@ main, .ent-top, .ent-foot {
 .ent-tabs a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--sea); }
 .ent-tab-lock { opacity: 0.6; }
 @media (hover: hover) { .ent-tabs a:hover { color: var(--ink); } }
-/* On a phone all five tabs fit across the screen (founder, 2026-11-20): the
+/* On a phone all six tabs fit across the screen (founder, 2026-11-20; six
+   since Studio joined, 2026-12-09): the
    type steps down with the screen and the tabs spread edge to edge, so none
    sits off the side. Only a screen narrower than 340px still scrolls. */
 @media (max-width: 520px) {
@@ -775,7 +776,7 @@ a.ent-badge--top:focus-visible { outline: 2px solid var(--sea); outline-offset: 
 .ent-foot-site a { text-decoration: none; white-space: nowrap; }
 .ent-foot-site a[aria-current="page"] { color: var(--ink); }
 @media (hover: hover) { .ent-foot-site a:hover { color: var(--sea); } }
-/* On a screen too narrow for the five tabs, the row scrolls (nav.js keeps
+/* On a screen too narrow for the six tabs, the row scrolls (nav.js keeps
    the current tab in view and sets these edge classes). */
 .ent-tabs-row { position: relative; }
 .ent-tabs-row.is-right { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
@@ -1113,3 +1114,27 @@ html { scroll-padding-top: 64px; }
   .ent-map-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; gap: 6px 8px; }
   .ent-map-chips li { display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(11px, 3.2vw, 13px); line-height: 1.2; letter-spacing: -0.015em; padding: 6px 4px; border-radius: 10px; min-width: 0; overflow-wrap: break-word; }
 }
+
+/* ---- Studio (/studio/), 2026-12-09 ------------------------------------ */
+/* The six steps, three across on a desktop, one column on a phone. */
+.ent-studio-steps > li p { font-size: 15.5px; color: var(--ink-soft); }
+/* The marketplace heading with its "In development" badge beside it. */
+.ent-studio-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+/* The listing sketch: an invented agent, drawn in HTML and CSS. */
+.ent-listing { margin: 8px 0 0; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+.ent-listing-card { background: var(--raised); border-radius: 18px; padding: 22px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 18px; }
+.ent-listing-top { display: flex; align-items: flex-start; gap: 14px; }
+.ent-listing-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--sea-soft); color: var(--sea); }
+.ent-listing-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ent-listing-name h4 { font-size: 18px; font-weight: 650; }
+.ent-listing-name p { font-size: 15px; color: var(--ink-soft); }
+.ent-listing-top .ent-tag { flex: none; }
+.ent-listing-part { display: flex; flex-direction: column; gap: 8px; }
+.ent-listing-k { font-size: 12px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ent-listing-part ul { margin: 0; padding-left: 18px; font-size: 15.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+.ent-listing-part .ent-listing-apps { list-style: none; padding: 0; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.ent-listing-apps li { padding: 5px 12px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--rule); font-size: 14px; font-weight: 550; color: var(--ink); }
+.ent-listing-by { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-soft); }
+.ent-listing-by b { color: var(--ink); font-weight: 600; }
+.ent-listing-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 650; letter-spacing: 0.04em; }
+@media (max-width: 440px) { .ent-listing-card { padding: 18px; } .ent-listing-top { gap: 12px; } }
