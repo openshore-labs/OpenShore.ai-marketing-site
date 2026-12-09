@@ -91,8 +91,13 @@ The founder repositioned the site on 2026-11-16:
   leave. In return: a signed agreement, a sponsor, an owner and a technical
   contact, a dedicated cloud account, past commission statements to test
   against, and a review every two weeks. The Pricing section states the
-  list prices up front ($8 a person per month, free up to 10; $500 a bot per
-  month; $5,000 setup). These match the Design Partner Program doc and the
+  list prices up front (since 2026-12-07, founder: no seat taxes. Workspace
+  in flat brackets, Starter $0 up to 15 people, Growth $249 for 16 to 50,
+  Scale $699 for 51 to 150, contact us above that; $500 an Expert Agent a
+  month; AI and storage at cost; Self-Service Setup free or the Dedicated
+  2-Week Backend Setup at $5,000 once, waived for the first 5 design
+  partners and no longer credited against the first year. Outcome Services
+  is off the price list). These match the Design Partner Program doc and the
   business plan; change them together. Spelled out on 2026-11-19 after a
   cold read: the setup is paid at install and is kept if the partner leaves
   at day 90; the founding price is today's list price held for two years

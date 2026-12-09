@@ -29,39 +29,41 @@ export default {
   // turn as one flywheel. Each keeps its tie-breaking line (decides) from the
   // plan, not shown on the site (founder, 2026-11-17). Working as one was
   // rewritten as a belief about people and AI and moved above Private by
-  // default (founder, 2026-11-17).
+  // default (founder, 2026-11-17). Private by default became Protect every
+  // customer, rewritten to the others' shape around security and privacy
+  // (founder, 2026-12-07).
   principlesTitle: "Growth Principles",
   principlesLede:
     "Six principles guide every decision at OpenShore, from what we build to who we hire. Each one starts with the customer and feeds the next, so together they turn a flywheel of continuous growth, for our customers and for us.",
   principles: [
     {
       title: "Embrace the energy. Harness it.",
-      body: "Every business runs on the passion of the people building it: the energy, risk, and belief they pour into building something new. We get to be in it with them. Whether it’s a bootstrapped startup or a scaling enterprise, we stay curious about what drives each customer, we feel it, and we harness it into the work. Their energy feeds ours, and we carry it to the next customer.",
+      body: "Every business runs on the passion of the people building it: the energy, risk, and belief they pour into building something new. Whether it’s a bootstrapped startup or a scaling enterprise, we stay curious about what drives each customer, we feel it, and we harness it into the work.",
       decides: "We learn what drives a customer before we suggest how their business should work.",
     },
     {
       title: "Build together.",
-      body: "We build as one team, and every customer is part of it. We stay close to each one, treat them as a design partner and build tight feedback loops, so what we deliver is exactly what their business needs. Once a solution has proven itself, we find the customers who share that need and scale it to them. No two businesses are alike, but every success becomes a standard we can share with the next.",
+      body: "We build as one team, and every customer is part of it. We stay close to each one, treat them as a design partner and build tight feedback loops, so what we deliver is exactly what their business needs.",
       decides: "When we’re unsure, we test it with a customer before we build it for everyone.",
     },
     {
       title: "Be creative.",
-      body: "We make it a priority to think deeply and have fun doing it. Our creative spirit gives what we deliver an identity no one can replicate. Every new solution feeds the energy and fulfillment in our work. That energy is magnetic, and it builds a deep sense of ownership in everything we make. Our customers feel it.",
+      body: "We make it a priority to think deeply and have fun doing it. Our creative spirit gives what we deliver an identity no one can replicate. That energy is magnetic, and it builds a deep sense of ownership in everything we make. Our customers feel it.",
       decides: "We don’t ship it until we’re proud of it and it carries our stamp.",
     },
     {
       title: "Build for choice.",
-      body: "We never lock a customer into one provider. We integrate the best options for each customer and keep their context, connectors and keys in one place, so they can switch a model or provider without dropping the work they’ve started. As their needs change, they choose what to optimize: cost, service or security.",
+      body: "We never lock a customer into one provider. We integrate the best options for each customer and keep their context, connectors and keys in one place, so they can switch a model or provider without dropping the work they’ve started.",
       decides: "Before anything ships, we ask whether it keeps the customer free to change their mind.",
     },
     {
       title: "Working as one.",
-      body: "The future of work is people and AI together, but people still make the company. We build to enable teams and AI to work side by side seamlessly. AI is a tool that sharpens our customers’ thinking, never a replacement for it, so their judgment, relationships and ideas stay at the center of the business.",
+      body: "We build to enable teams and AI to work side by side seamlessly. AI is a tool that sharpens our customers’ thinking, never a replacement for it, so their judgment, relationships and ideas stay at the center of the business.",
       decides: "When a feature trades team autonomy against founder visibility, we redesign it until it gives both.",
     },
     {
-      title: "Private by default.",
-      body: "Some customers lead with privacy, and others haven’t thought about where their customer data goes. Both get the same high bar. Their data stays in their own cloud with their keys, nothing moves without their yes, and every action is in plain view. The strictest setting is the default, so the customer who doesn’t ask is protected too.",
+      title: "Protect every customer.",
+      body: "We put security and privacy first in everything we build. Each customer’s data stays in their own cloud under their own keys, nothing moves without their approval and every action is in plain view, so they can trust us with the work that matters most.",
       decides: "When convenience and protection conflict, we protect the customer’s business.",
     },
   ],
