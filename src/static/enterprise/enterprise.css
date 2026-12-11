@@ -68,6 +68,8 @@ main, .ent-top, .ent-foot {
 .ent-lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
 .ent-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: var(--sea-soft); color: var(--sea); font-size: 14px; font-weight: 600; }
 .ent-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+/* A check in place of the dot (founder, 2026-12-11), drawn like .ent-checks. */
+.ent-tick { width: 11px; height: 6px; margin: 0 1px 3px; border-left: 2.2px solid currentColor; border-bottom: 2.2px solid currentColor; transform: rotate(-45deg); flex: none; }
 .ent-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
 .ent-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; color: var(--ink); background: rgba(28, 42, 51, 0.07); transition: background-color 180ms ease, transform 180ms ease; }
 .ent-btn--primary { background: var(--sea); color: var(--paper); }
