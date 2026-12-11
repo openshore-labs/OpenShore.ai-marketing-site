@@ -1080,8 +1080,24 @@ html { scroll-padding-top: 64px; }
 .ent-grow-line::after { content: ""; position: absolute; width: 9px; height: 9px; border: 0 solid var(--sea); }
 .g-a, .g-b, .g-ag, .g-bg { justify-self: stretch; }
 
+/* The jumps (grow.js): dotted arcs that fade in and out in turn, the dots
+   running from where the work starts to where it lands. Under the cards. */
+.ent-grow { position: relative; }
+.ent-grow-jumps { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.ent-grow-jumps g { opacity: 0; animation: grow-jump 9s ease-in-out infinite; }
+.ent-grow-jumps g:nth-child(2) { animation-delay: 2.25s; }
+.ent-grow-jumps g:nth-child(3) { animation-delay: 4.5s; }
+.ent-grow-jumps g:nth-child(4) { animation-delay: 6.75s; }
+.ent-grow-jumps path { fill: none; stroke: var(--sea); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.1 7; animation: grow-march 0.8s linear infinite; }
+.ent-grow-jumps circle { fill: var(--sea); }
+@keyframes grow-jump { 0% { opacity: 0; } 9% { opacity: 0.8; } 30% { opacity: 0.8; } 40% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes grow-march { to { stroke-dashoffset: -7.1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ent-grow-jumps g { animation: none; opacity: 0.4; }
+  .ent-grow-jumps path { animation: none; }
+}
 @media (min-width: 901px) {
-  .ent-grow { --gap: 18px; grid-template-columns: auto 44px auto 56px auto minmax(80px, 1fr) auto; grid-template-rows: var(--nh) var(--nh); row-gap: var(--gap); }
+  .ent-grow { --gap: 18px; padding: 50px 0; grid-template-columns: auto 44px auto 56px auto minmax(80px, 1fr) auto; grid-template-rows: var(--nh) var(--nh); row-gap: var(--gap); }
   .g-chat { grid-area: 1 / 1 / 3 / 2; }
   .ent-grow-stem { grid-area: 1 / 2 / 3 / 3; align-self: center; margin: 0 -2px; border-top: 5px solid var(--line); }
   .g-proj { grid-area: 1 / 3 / 3 / 4; }
@@ -1095,7 +1111,7 @@ html { scroll-padding-top: 64px; }
   .ent-grow-line::after { right: -1px; top: -5.5px; border-top-width: 2px; border-right-width: 2px; transform: rotate(45deg); }
 }
 @media (max-width: 900px) {
-  .ent-grow { --nh: 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: var(--nh) 26px var(--nh) 34px var(--nh) 40px var(--nh); column-gap: 14px; justify-items: center; }
+  .ent-grow { --nh: 48px; padding: 0 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: var(--nh) 26px var(--nh) 34px var(--nh) 40px var(--nh); column-gap: 14px; justify-items: center; }
   .ent-grow-n { gap: 8px; padding: 0 14px 0 8px; border-radius: 12px; }
   .ent-grow-n b { font-size: clamp(13px, 3.9vw, 15px); }
   .ent-map-i { width: 30px; height: 30px; border-radius: 9px; }

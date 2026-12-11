@@ -8,7 +8,7 @@
 {%- macro ico(d) -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}"/></svg>{%- endmacro -%}
 {%- macro node(cls, label, d) -%}<span class="ent-grow-n {{ cls }}"><span class="ent-map-i">{{ ico(d) }}</span><b>{{ label }}</b></span>{%- endmacro -%}
 {%- macro reach(cls) -%}<span class="ent-grow-l {{ cls }}" aria-hidden="true"><span class="ent-grow-line"></span></span>{%- endmacro -%}
-<figure class="ent-map ent-grow" aria-label="A chat grows into a project. The project branches into tasks and reports. A task that repeats grows into a workflow; a report you keep tracking grows into a dashboard.">
+<figure class="ent-map ent-grow" data-grow aria-label="A chat grows into a project. The project branches into tasks and reports. A task that repeats grows into a workflow; a report you keep tracking grows into a dashboard.">
   {{ node("g-chat", "Chat", "M4 5h16v11H9l-5 4z") }}
   <span class="ent-grow-stem" aria-hidden="true"></span>
   {{ node("g-proj", "Project", "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z") }}

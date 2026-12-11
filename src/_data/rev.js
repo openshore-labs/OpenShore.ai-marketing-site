@@ -56,4 +56,6 @@ export default {
   // The price calculator on Pricing.
   entOrbit: rev("src/static/enterprise/orbit.js"),
   entFilmEmbed: rev("src/static/enterprise/film-embed.js"),
+  // The workspace map's moving jump lines on Platform.
+  entGrow: rev("src/static/enterprise/grow.js"),
 };
