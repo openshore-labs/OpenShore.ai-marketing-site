@@ -1,23 +1,22 @@
-{#- The one-workspace map as a branching tree (founder, 2026-12-11): a piece
-    of work starts as a chat and grows. A chat can become a project, a task or
-    a report; a task that repeats grows into a workflow, and a report you keep
-    tracking grows into a dashboard. Left to right on a desktop, an indented
-    tree on a phone. The steps under the map explain each one; keep the two in
-    step. Earlier it was six numbered boxes in three pairs (2026-11-26). -#}
+{#- The one-workspace map as one stream of work that grows (founder,
+    2026-12-11): a chat thickens into a project, the trunk; the trunk forks
+    into tasks and reports; long branches run on to workflows (when a task
+    repeats) and dashboards (when you keep tracking a report). The lines thin
+    as they branch, like a tree. Left to right on a desktop; on a phone it
+    grows down the screen. The steps under the map explain each one; keep the
+    two in step. -#}
 {%- macro ico(d) -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}"/></svg>{%- endmacro -%}
-{%- macro node(label, d, grown) -%}<span class="ent-tree-n{% if grown %} ent-tree-n--grown{% endif %}"><span class="ent-map-i">{{ ico(d) }}</span><b>{{ label }}</b></span>{%- endmacro -%}
-{%- macro grow(text) -%}<span class="ent-tree-grow"><svg viewBox="0 0 44 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h40M36 1l5 4-5 4"/></svg><span>{{ text }}</span></span>{%- endmacro -%}
-{%- set iChat = "M4 5h16v11H9l-5 4z" -%}
-{%- set iProject = "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" -%}
-{%- set iTasks = "m4 7 2 2 3-3M4 17l2 2 3-3M13 8h7M13 18h7" -%}
-{%- set iWorkflows = "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" -%}
-{%- set iReports = "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5" -%}
-{%- set iDashboards = "M4 20V10M10 20V4M16 20v-7M22 20H2" -%}
-<figure class="ent-map ent-tree" aria-label="A chat can become a project, a task or a report. A task that repeats becomes a workflow; a report you keep tracking becomes a dashboard.">
-  <div class="ent-tree-root">{{ node("Chat", iChat) }}</div>
-  <ul class="ent-tree-br" role="list">
-    <li>{{ node("Project", iProject) }}</li>
-    <li>{{ node("Tasks", iTasks) }}{{ grow("when it repeats") }}{{ node("Workflows", iWorkflows, true) }}</li>
-    <li>{{ node("Reports", iReports) }}{{ grow("when you track it") }}{{ node("Dashboards", iDashboards, true) }}</li>
-  </ul>
+{%- macro node(cls, label, d) -%}<span class="ent-grow-n {{ cls }}"><span class="ent-map-i">{{ ico(d) }}</span><b>{{ label }}</b></span>{%- endmacro -%}
+{%- macro reach(cls, text) -%}<span class="ent-grow-l {{ cls }}" aria-hidden="true"><span class="ent-grow-line"></span><span class="ent-grow-t">{{ text }}</span></span>{%- endmacro -%}
+<figure class="ent-map ent-grow" aria-label="A chat grows into a project. The project branches into tasks and reports. A task that repeats grows into a workflow; a report you keep tracking grows into a dashboard.">
+  {{ node("g-chat", "Chat", "M4 5h16v11H9l-5 4z") }}
+  <span class="ent-grow-stem" aria-hidden="true"></span>
+  {{ node("g-proj", "Project", "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z") }}
+  <span class="ent-grow-fork" aria-hidden="true"><span></span></span>
+  {{ node("g-a", "Tasks", "m4 7 2 2 3-3M4 17l2 2 3-3M13 8h7M13 18h7") }}
+  {{ reach("g-al", "when it repeats") }}
+  {{ node("g-ag ent-grow-n--grown", "Workflows", "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4") }}
+  {{ node("g-b", "Reports", "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5") }}
+  {{ reach("g-bl", "when you track it") }}
+  {{ node("g-bg ent-grow-n--grown", "Dashboards", "M4 20V10M10 20V4M16 20v-7M22 20H2") }}
 </figure>
