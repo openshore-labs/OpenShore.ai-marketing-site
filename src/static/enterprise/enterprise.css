@@ -245,7 +245,6 @@ main, .ent-top, .ent-foot {
 /* The badge on the header row, beside OpenShore (2026-11-16). */
 .ent-brand { flex: none; }
 .ent-badge--top { min-width: 0; font-size: 13px; padding: 6px 12px; gap: 8px; }
-.ent-badge--top .ent-dot { width: 7px; height: 7px; }
 @media (max-width: 640px) { .ent-top { gap: 14px; } }
 /* The status pill stands still and is never cut off (founder, 2026-11-20):
    each sentence keeps its own line when the row is too narrow for both. */
