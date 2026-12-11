@@ -1,22 +1,22 @@
 {#- The one-workspace map as one stream of work that grows (founder,
     2026-12-11): a chat thickens into a project, the trunk; the trunk forks
-    into tasks and reports; long branches run on to workflows (when a task
-    repeats) and dashboards (when you keep tracking a report). The lines thin
+    into tasks and reports; long branches run on to workflows and dashboards, unlabelled
+    (founder, 2026-12-11). The lines thin
     as they branch, like a tree. Left to right on a desktop; on a phone it
     grows down the screen. The steps under the map explain each one; keep the
     two in step. -#}
 {%- macro ico(d) -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}"/></svg>{%- endmacro -%}
 {%- macro node(cls, label, d) -%}<span class="ent-grow-n {{ cls }}"><span class="ent-map-i">{{ ico(d) }}</span><b>{{ label }}</b></span>{%- endmacro -%}
-{%- macro reach(cls, text) -%}<span class="ent-grow-l {{ cls }}" aria-hidden="true"><span class="ent-grow-line"></span><span class="ent-grow-t">{{ text }}</span></span>{%- endmacro -%}
+{%- macro reach(cls) -%}<span class="ent-grow-l {{ cls }}" aria-hidden="true"><span class="ent-grow-line"></span></span>{%- endmacro -%}
 <figure class="ent-map ent-grow" aria-label="A chat grows into a project. The project branches into tasks and reports. A task that repeats grows into a workflow; a report you keep tracking grows into a dashboard.">
   {{ node("g-chat", "Chat", "M4 5h16v11H9l-5 4z") }}
   <span class="ent-grow-stem" aria-hidden="true"></span>
   {{ node("g-proj", "Project", "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z") }}
   <span class="ent-grow-fork" aria-hidden="true"><span></span></span>
   {{ node("g-a", "Tasks", "m4 7 2 2 3-3M4 17l2 2 3-3M13 8h7M13 18h7") }}
-  {{ reach("g-al", "when it repeats") }}
+  {{ reach("g-al") }}
   {{ node("g-ag ent-grow-n--grown", "Workflows", "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4") }}
   {{ node("g-b", "Reports", "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5") }}
-  {{ reach("g-bl", "when you track it") }}
+  {{ reach("g-bl") }}
   {{ node("g-bg ent-grow-n--grown", "Dashboards", "M4 20V10M10 20V4M16 20v-7M22 20H2") }}
 </figure>
