@@ -1133,26 +1133,6 @@ html { scroll-padding-top: 64px; }
 /* ---- Studio (/studio/), 2026-12-09 ------------------------------------ */
 /* The six steps, three across on a desktop, one column on a phone. */
 .ent-studio-steps > li p { font-size: 15.5px; color: var(--ink-soft); }
-/* The marketplace heading with its "In development" badge beside it. */
-.ent-studio-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-/* The listing sketch: an invented agent, drawn in HTML and CSS. */
-.ent-listing { margin: 8px 0 0; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
-.ent-listing-card { background: var(--raised); border-radius: 18px; padding: 22px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 18px; }
-.ent-listing-top { display: flex; align-items: flex-start; gap: 14px; }
-.ent-listing-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--sea-soft); color: var(--sea); }
-.ent-listing-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ent-listing-name h4 { font-size: 18px; font-weight: 650; }
-.ent-listing-name p { font-size: 15px; color: var(--ink-soft); }
-.ent-listing-top .ent-tag { flex: none; }
-.ent-listing-part { display: flex; flex-direction: column; gap: 8px; }
-.ent-listing-k { font-size: 12px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.ent-listing-part ul { margin: 0; padding-left: 18px; font-size: 15.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
-.ent-listing-part .ent-listing-apps { list-style: none; padding: 0; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-.ent-listing-apps li { padding: 5px 12px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--rule); font-size: 14px; font-weight: 550; color: var(--ink); }
-.ent-listing-by { display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--ink-soft); }
-.ent-listing-by b { color: var(--ink); font-weight: 600; }
-.ent-listing-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 650; letter-spacing: 0.04em; }
-@media (max-width: 440px) { .ent-listing-card { padding: 18px; } .ent-listing-top { gap: 12px; } }
 /* Studio's steps as check lists (founder, 2026-12-09), sized to the cards. */
 .ent-studio-steps .ent-checks { margin: 0; padding: 0; gap: 7px; font-size: 15.5px; line-height: 1.45; }
 .ent-studio-steps .ent-checks li { padding-left: 24px; }
