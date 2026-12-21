@@ -27,8 +27,9 @@
 {%- if chips.length and stmts.length %}
             <div class="ent-agent-ex">
               <span class="ent-agent-ex-k">Example</span>
-              <span class="ent-agent-ok">{{ check | safe }}{{ chips | last }}</span>
-              <span class="ent-agent-res"><span>{{ (stmts | last).label }}</span><b>{{ (stmts | last).text }}</b></span>
+              <span class="ent-agent-ok">{{ check | safe }}{{ (d.card and d.card.chip) or (chips | last) }}</span>
+{%- set res = d.card or (stmts | last) %}
+              <span class="ent-agent-res"><span>{{ res.label }}</span><b>{{ res.text }}</b></span>
             </div>
 {%- endif %}
           </li>

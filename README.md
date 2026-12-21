@@ -319,8 +319,8 @@ platform) and the headline with it. On every screen:
   paragraph under it names the marketplace, the multiplayer AI workspace and
   that it is open now to design partners. "Grow your business, not your
   headcount." stays as the end of the page's description and the site's
-  default description, which now open on the marketplace. The program PDF
-  (`partnerProgram.js`) keeps its earlier sentence until it is next rendered.
+  default description, which now open on the marketplace, and so does the
+  program PDF (`partnerProgram.js`, December 2026 edition).
 - **The marketplace is open to design partners, and the site says only
   that** (founder, 2026-12-21). `_includes/ent-market.njk` shows one card
   for each agent, read from `src/_data/entDemos.js` (`tab`, `icon`, `more`),
@@ -383,7 +383,9 @@ they were.
 - **A marketplace card shows one example** on a desktop: the action a person
   approved and the figure that came of it, read from the same agent's
   example in `entDemos.js` (its last `chip` and `stmt`), under the word
-  Example. No number is written for the card alone.
+  Example. Where the chat's own last figure would not read alone, `card`
+  words it for the card from the same example: Planning shows "Trim
+  November ads by $12,000" and "Back on plan", not "$0 over plan".
 - **Inner pages**: the first title of a page is larger; check lists become
   rows of three or four columns under a rule; Platform's steps put the title
   on the left and its paragraph on the right above a full-width screen;

@@ -22,6 +22,10 @@
 //             one line of what they have done. The card shows "Built by"
 //             only when this is set, and only a real person who has agreed
 //             to be named goes here. None is set yet (founder, 2026-12-21).
+//   card      optional, { chip, label, text }: the example on the agent's
+//             marketplace card, when the chat's own words would not read
+//             well alone (Planning's counter ends on "$0 over plan").
+//             Without it the card shows the chat's last chip and stmt.
 //   also      optional: one more job this bot does, shown under the why
 //             line (founder, 2026-11-19: the Finance bot drafts the monthly
 //             board pack).
@@ -137,6 +141,7 @@ export default [
       { time: "4:06", text: "Done. Plan version 4 is live, and the marketing lead has a task to rework November.", stmt: { label: "Q4 marketing, over plan", from: 12000, to: 0, format: "${n}", text: "$0" } },
     ],
     stamp: "Asked at 4:02. On plan by 4:06.",
+    card: { chip: "Trim November ads by $12,000", label: "Q4 marketing budget", text: "Back on plan" },
     lead: "That approval is now a rule.",
     more: "Flags a budget line the week it runs over, with a fix to keep the quarter on plan.",
     why: "In finance review meetings, 69% of the time goes to financial results, and nearly half of that to actual against budget (AFP survey of 606 financial planning professionals, 2017). The work usually sits with a financial planning analyst.",

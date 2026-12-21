@@ -17,9 +17,9 @@ const freeSetup = pilot.open
 
 export default {
   title: "Design Partner Program",
-  edition: "November 2026",
+  edition: "December 2026",
   for: "For startups of 2 to 300 people that are funded or earning revenue.",
-  what: "OpenShore gives your team AI agents built by domain experts for sales ops, finance, supply chain, and more, with one context across every app you use, so you grow your business, not your headcount.",
+  what: "OpenShore is a marketplace of AI agents built by domain experts for sales ops, finance, supply chain and more. They work alongside your team in one multiplayer AI workspace, so you grow your business, not your headcount.",
 
   glance: [
     ["90-day pilot", "no monthly fee"],
