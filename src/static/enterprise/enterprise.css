@@ -1170,9 +1170,6 @@ html { scroll-padding-top: 64px; }
 .ent-sec--cont { border-top: 0; padding-top: 0; margin-top: -16px; }
 .ent-shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ent-shot img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow), 0 0 0 1px var(--rule); background: var(--raised); }
-/* Trust on a desktop: the Security page's cards, titles only, four across. */
-.ent-secgrid--titles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ent-secgrid--titles h4 { font-size: 17px; }
 /* The founder on the home page: his photo beside his own words. */
 .ent-who { margin: 6px 0 0; max-width: 820px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px 28px; align-items: start; }
 .ent-who-photo { grid-row: 1 / span 2; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow), 0 0 0 1px var(--rule); }
@@ -1182,4 +1179,4 @@ html { scroll-padding-top: 64px; }
 .ent-who:not(:has(.ent-who-photo)) figcaption { grid-column: 1; }
 .ent-who figcaption b { color: var(--ink); font-weight: 650; }
 .ent-who figcaption a { font-weight: 600; color: var(--sea); }
-@media (min-width: 760px) and (max-width: 899px) { .ent-agents { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ent-secgrid--titles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) and (max-width: 899px) { .ent-agents { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

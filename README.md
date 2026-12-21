@@ -271,8 +271,8 @@ content lives change on every screen; layout changes only below 760px.
   behind it. The frosted bar is a pseudo-element on purpose: a blur on the
   header itself would trap the menu's full-screen panel inside the bar.
 - **A section opens with one sentence**: a claim in ink, what backs it in
-  grey. The two sit in `.ent-say`, which is `display: contents` on a desktop
-  (they stack as before) and one running sentence on a phone. The small caps
+  grey. The two sit in `.ent-say`, which each of the two layout stylesheets
+  draws as one running sentence. The small caps
   label stays above it; a label with no sentence under it is drawn as the
   title.
 - **Titles say what the reader gets** (founder: "Why we build it" was a
@@ -334,9 +334,8 @@ platform) and the headline with it. On every screen:
   chat between two people and an agent that becomes a project).
 - **Trust is said once on the home page**, approval first: "Agents propose.
   People approve.", then the private cloud, then the four titles from
-  `secPoints.js` (`lead` puts approval first). A phone draws it as the dark
-  band, a desktop as four cards. The opening paragraph no longer carries the
-  private cloud.
+  `secPoints.js` (`lead` puts approval first), drawn as one dark band on
+  every screen. The opening paragraph no longer carries the private cloud.
 - **One ask**: Become a design partner (`pilot.ask`, to the offer on
   Pricing) is the tab row's button, the floating one and the phone header's
   (as "Join the pilot", so the row fits). Book a demo, the main button from
@@ -351,6 +350,48 @@ platform) and the headline with it. On every screen:
   points are the marketplace and workspace sections.
 - The menu's page lock clips the root only (a clipped body carried the
   sticky header off screen when the menu opened partway down a page).
+
+## Desktop layout (2026-12-21)
+
+The founder asked for the same rebuild from 760px up, modelled on
+stripe.com's desktop site and on the decisions already made for the phone.
+No wording changed in this pass; the phone pages are pixel for pixel what
+they were.
+
+- **Its own stylesheet.** `src/static/enterprise/desktop.css` loads from
+  760px up only (`media` on its link), after `enterprise.css`, and restyles
+  the same markup. A phone never reads it. Pieces only a desktop shows carry
+  `.d-only`. So there are three sheets: `enterprise.css` for what every
+  width shares, `mobile.css` below 760px, `desktop.css` from 760px.
+- **One bar at the top.** The mark, the six pages and two buttons sit in one
+  frosted row that stays on screen: Book a demo, outlined, and Become a
+  design partner, filled. It is still two pieces of markup (`.ent-top` and
+  `.ent-tabs`); the tab row is pulled up over the header. Book a demo leaves
+  the bar under 1140px and the main button reads "Join the pilot" under
+  900px, so the six pages always fit. The status pill moved from the bar to
+  above the home headline, and the floating button and mail glyph are gone
+  on a desktop, since the bar never leaves.
+- **Two hairlines frame the column**, top to bottom, and each section is cut
+  off by one across it. The dark band and the wash behind the ring are the
+  only things that run past them to the edge of the window.
+- **The home page**: the headline on the left in two tones with the ring on
+  a wash of the sea to its right, the film at the full width of the column,
+  the connected apps passing in one line, the marketplace as three cards a
+  row, the examples in the app window with the rule loop as one wide card,
+  the dark band, Connections, then the growth curve, the founder and the
+  offer each as two columns (the title on the left).
+- **A marketplace card shows one example** on a desktop: the action a person
+  approved and the figure that came of it, read from the same agent's
+  example in `entDemos.js` (its last `chip` and `stmt`), under the word
+  Example. No number is written for the card alone.
+- **Inner pages**: the first title of a page is larger; check lists become
+  rows of three or four columns under a rule; Platform's steps put the title
+  on the left and its paragraph on the right above a full-width screen;
+  Pricing sets group names beside their lines and draws the four workspace
+  sizes as cards; the footer is in columns.
+- Checked at 760, 800, 900, 1024, 1100, 1280, 1440, 1920 and 2560px, with
+  motion on and with Reduce Motion, and with scripts off (the ring is drawn
+  by a script, so the opening shows the wash alone).
 
 ## Build
 

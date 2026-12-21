@@ -2,13 +2,12 @@
     the private cloud is said here and nowhere else on the page. The four
     titles and icons are the Security page's own (src/_data/secPoints.js:
     `band` picks the four, `lead` puts approval first), with the way to the
-    full page. It adds no claim of its own. A phone draws it as the dark
-    band (.m-only); a desktop as a plain section of four cards (.d-only).
-    Only one of the two is ever shown. -#}
+    full page. It adds no claim of its own. A dark band from edge to edge on
+    every screen: four across on a desktop, two by two on a phone. -#}
 {%- set points = [] -%}
 {%- for c in secPoints %}{% if c.band and c.lead %}{% set _ = points.push(c) %}{% endif %}{% endfor -%}
 {%- for c in secPoints %}{% if c.band and not c.lead %}{% set _ = points.push(c) %}{% endif %}{% endfor -%}
-      <section class="ent-band m-only" aria-labelledby="band-h">
+      <section class="ent-band" aria-labelledby="band-h">
         <h2 id="band-h">Agents propose. People approve.</h2>
         <p class="ent-band-sub">Your data stays yours, on a private server in your own cloud.</p>
         <ul class="ent-band-grid" role="list">
@@ -17,15 +16,4 @@
 {%- endfor %}
         </ul>
         <a class="ent-btn ent-btn--ghost" href="/security/">Security and privacy</a>
-      </section>
-      <section class="ent-sec d-only" aria-labelledby="trust-h">
-        <h2 class="ent-eyebrow" id="trust-h">Built to be trusted</h2>
-        <h3 class="ent-h">Agents propose. People approve.</h3>
-        <p class="ent-body">Your data stays yours, on a private server in your own cloud.</p>
-        <ul class="ent-secgrid ent-secgrid--titles" role="list">
-{%- for c in points %}
-          <li><svg viewBox="0 0 24 24" aria-hidden="true">{{ c.icon | safe }}</svg><h4>{{ c.title }}</h4></li>
-{%- endfor %}
-        </ul>
-        <a class="ent-link" href="/security/">Security and privacy<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </section>

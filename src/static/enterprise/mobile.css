@@ -108,6 +108,8 @@ body { font-size: 16px; line-height: 1.55; }
 .ent-eyebrow:not(:has(+ .ent-say, + .ent-h, + .ent-statement)) { font-size: 23px; line-height: 1.2; letter-spacing: -0.025em; text-transform: none; color: var(--ink); font-weight: 640; }
 .ent-say, .ent-h, .ent-statement { font-size: 23px; line-height: 1.26; letter-spacing: -0.025em; max-width: 30ch; }
 .ent-say { display: block; }
+/* A split section's left column is a desktop idea; here its pieces stack. */
+.ent-split-l { display: contents; }
 .ent-say > .ent-h, .ent-say > .ent-body { display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; max-width: none; }
 .ent-h, .ent-say > .ent-h { font-weight: 640; color: var(--ink); text-wrap: pretty; }
 .ent-say > .ent-body { font-weight: 500; color: var(--muted); }
@@ -228,6 +230,7 @@ body { font-size: 16px; line-height: 1.55; }
 .ent-band .ent-btn--ghost { width: 100%; max-width: 380px; align-self: center; }
 
 /* ---- The marketplace: the agents as rows in one card --------------------- */
+.ent-agent-ex { display: none; }
 .ent-eyebrow .ent-tag { margin-left: 8px; padding: 2px 8px; font-size: 10px; letter-spacing: 0.1em; vertical-align: 1px; }
 .ent-agents { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 4px; padding: 2px 18px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
 .ent-agent { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--hair); }
