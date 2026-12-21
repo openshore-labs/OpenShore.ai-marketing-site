@@ -19,9 +19,9 @@
 # (once "OpenShore for Enterprise"), /os-code/ is OS Code by OpenShore, the free personal coding
 # agent, and the web app is /os-code/app/. Old addresses for the personal
 # product and the old Enterprise page move with it.
-/oscode           /os-code/       301
-/oscode/          /os-code/       301
-/os-code          /os-code/       301
+/oscode           https://oscode.app/       301
+/oscode/          https://oscode.app/       301
+/os-code          https://oscode.app/       301
 /app              /os-code/app/   301
 /app/             /os-code/app/   301
 /enterprise       /               301
@@ -44,25 +44,48 @@
 # OpenShore's own pages, so they no longer redirect: App Store
 # Connect's privacy and support URLs must name /os-code/privacy/ and
 # /os-code/support/.
-/about/llm-choice/        /os-code/llm-choice/  301
-/about/llm-choice         /os-code/llm-choice/  301
-/llm-choice/              /os-code/llm-choice/  301
-/llm-choice               /os-code/llm-choice/  301
-/about/privacy/           /os-code/privacy/  301
-/about/privacy            /os-code/privacy/  301
-/about/terms/             /os-code/terms/  301
-/about/terms              /os-code/terms/  301
-/about/ethics/            /os-code/ethics/  301
-/about/ethics             /os-code/ethics/  301
-/ethics/                  /os-code/ethics/  301
-/ethics                   /os-code/ethics/  301
-/about/sustainability/    /os-code/sustainability/  301
-/about/sustainability     /os-code/sustainability/  301
-/sustainability/          /os-code/sustainability/  301
-/sustainability           /os-code/sustainability/  301
-/about/self-hosting/      /os-code/self-hosting/  301
-/about/self-hosting       /os-code/self-hosting/  301
-/self-hosting/            /os-code/self-hosting/  301
-/self-hosting             /os-code/self-hosting/  301
-/about/support/           /os-code/support/  301
-/about/support            /os-code/support/  301
+/about/llm-choice/        https://oscode.app/  301
+/about/llm-choice         https://oscode.app/  301
+/llm-choice/              https://oscode.app/  301
+/llm-choice               https://oscode.app/  301
+/about/privacy/           https://oscode.app/privacy/  301
+/about/privacy            https://oscode.app/privacy/  301
+/about/terms/             https://oscode.app/terms/  301
+/about/terms              https://oscode.app/terms/  301
+/about/ethics/            https://oscode.app/  301
+/about/ethics             https://oscode.app/  301
+/ethics/                  https://oscode.app/  301
+/ethics                   https://oscode.app/  301
+/about/sustainability/    https://oscode.app/  301
+/about/sustainability     https://oscode.app/  301
+/sustainability/          https://oscode.app/  301
+/sustainability           https://oscode.app/  301
+/about/self-hosting/      https://oscode.app/  301
+/about/self-hosting       https://oscode.app/  301
+/self-hosting/            https://oscode.app/  301
+/self-hosting             https://oscode.app/  301
+/about/support/           https://oscode.app/support/  301
+/about/support            https://oscode.app/support/  301
+
+# OS Code has its own site at oscode.app since 2026-12-21 (founder: the
+# personal coding agent's site moves there; openshore.ai is OpenShore for
+# Enterprise). Its pages here move to the matching page there, and the pages
+# oscode.app does not carry go to its home. The web app stays at
+# /os-code/app/ and the downloads at /download/<platform>: no rule here
+# touches either. App Store Connect's privacy and support URLs name
+# oscode.app/privacy/ and oscode.app/support/.
+/os-code/                 https://oscode.app/  301
+/os-code/privacy/         https://oscode.app/privacy/  301
+/os-code/privacy          https://oscode.app/privacy/  301
+/os-code/terms/           https://oscode.app/terms/  301
+/os-code/terms            https://oscode.app/terms/  301
+/os-code/support/         https://oscode.app/support/  301
+/os-code/support          https://oscode.app/support/  301
+/os-code/llm-choice/      https://oscode.app/  301
+/os-code/llm-choice       https://oscode.app/  301
+/os-code/ethics/          https://oscode.app/  301
+/os-code/ethics           https://oscode.app/  301
+/os-code/sustainability/  https://oscode.app/  301
+/os-code/sustainability   https://oscode.app/  301
+/os-code/self-hosting/    https://oscode.app/  301
+/os-code/self-hosting     https://oscode.app/  301
