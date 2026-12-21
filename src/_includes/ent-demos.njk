@@ -42,10 +42,12 @@
 {%- set demos = [] -%}
 {%- for d in entDemos -%}{%- if not demoIds or (d.id in demoIds) -%}{%- set _ = demos.push(d) -%}{%- endif -%}{%- endfor -%}
       <section class="ent-sec cd-demos" aria-labelledby="bots-h">
-        {#- The title is a claim and what backs it (2026-12-21): the eyebrow
-            names the section, the sentence under it says what the agents do. -#}
-        <h2 class="ent-eyebrow" id="bots-h">{{ demosTitle or "Agents at work" }}</h2>
-        <div class="ent-say"><h3 class="ent-h">AI agents that run your operations.</h3> <p class="ent-body">Each one finds the problem, proposes the fix and waits for a person to approve.</p></div>
+        {#- The title answers "where do they live" (founder, 2026-12-21): in
+            the workspace the team already shares. Multiplayer, one word, is
+            the name for AI a whole team uses together; it describes the
+            workspace and is not the headline. -#}
+        <h2 class="ent-eyebrow" id="bots-h">{{ demosTitle or "Where they work" }}</h2>
+        <div class="ent-say"><h3 class="ent-h">They work where your team works.</h3> <p class="ent-body">In one multiplayer AI workspace, your people and your agents share the same chats, projects and tasks. Ask an agent the way you would ask a colleague.</p></div>
 {%- if demos.length > 1 %}
         <div class="cd-tabs" role="tablist" aria-label="Pick an example" data-cd-tabs hidden>
 {%- for d in demos %}

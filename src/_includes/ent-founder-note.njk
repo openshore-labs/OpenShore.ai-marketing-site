@@ -1,0 +1,22 @@
+{#- The founder on the home page (founder, 2026-12-21, after a cold read: with
+    no customer names yet, the person behind it is the proof, and he was only
+    on About). His photo and two paragraphs of his own profile, the first
+    and the last, word for word from src/_data/growWithUs.js, then the way
+    to the rest on About. Left off if the profile is empty. -#}
+{%- set f = growWithUs.founder -%}
+{%- if f.paragraphs.length %}
+      <section class="ent-sec" aria-labelledby="who-h">
+        <h2 class="ent-eyebrow" id="who-h">The founder</h2>
+        <h3 class="ent-h">Built by someone who has done the job.</h3>
+        <figure class="ent-who">
+          {% if f.photo %}<img class="ent-who-photo" src="/enterprise/founder.jpg?v={{ rev.entFounder }}" alt="{{ f.alt }}" width="640" height="640" loading="lazy" decoding="async" />{% endif %}
+          <blockquote>
+            <p>{{ f.paragraphs | first }}</p>
+{%- if f.paragraphs.length > 1 %}
+            <p>{{ f.paragraphs | last }}</p>
+{%- endif %}
+          </blockquote>
+          <figcaption><span><b>{{ f.name }}</b>, {{ f.role }}</span> <a href="/about/">More about Jack</a></figcaption>
+        </figure>
+      </section>
+{%- endif %}

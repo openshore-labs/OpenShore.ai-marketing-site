@@ -19,7 +19,7 @@
 html { scroll-padding-top: calc(var(--top-h) + 16px); }
 body { font-size: 16px; line-height: 1.55; }
 
-/* ---- The header: the mark, Book a demo and the menu ---------------------- */
+/* ---- The header: the mark, the one ask and the menu ---------------------- */
 .ent-top {
   position: sticky; top: 0; z-index: 50; max-width: none; gap: 12px;
   height: calc(var(--top-h) + env(safe-area-inset-top, 0px));
@@ -78,9 +78,13 @@ body { font-size: 16px; line-height: 1.55; }
 .ent-menu-nav a[aria-current="page"] { color: var(--sea); }
 .ent-menu-nav a[aria-current="page"] svg { color: var(--sea); }
 .ent-menu-cta { justify-content: center; min-height: 50px; margin-top: auto; }
+.ent-menu-demo { justify-content: center; min-height: 50px; margin-top: -8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--hair); }
 .ent-menu-legal { display: flex; justify-content: center; gap: 22px; font-size: 14px; }
 .ent-menu-legal a { color: var(--muted); text-decoration: none; padding: 6px 0; }
-.ent-menu-open, .ent-menu-open body { overflow: hidden; }
+/* The page holds still behind the open menu. Only the root is clipped: a
+   clipped body would become the header's scroll box and carry the header
+   off screen when the menu opens partway down a page. */
+.ent-menu-open { overflow: hidden; }
 @keyframes ent-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes ent-menu-row { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -204,7 +208,7 @@ body { font-size: 16px; line-height: 1.55; }
 .cd-step--rule .cd-pill .ent-tick { border-color: currentColor; }
 .cd-why { font-size: 13px; line-height: 1.55; }
 
-/* ---- The dark band: security, on the home page --------------------------- */
+/* ---- The dark band: trust, on the home page ------------------------------ */
 .ent-band {
   position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 34px;
   margin: 30px calc(-1 * var(--gutter)) 34px; margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px)));
@@ -219,8 +223,33 @@ body { font-size: 16px; line-height: 1.55; }
 .ent-band-grid li { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ent-band-grid svg { width: 54px; height: 54px; padding: 14px; border-radius: 50%; fill: none; stroke: #a8d5e0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: rgba(156, 203, 216, 0.1); box-shadow: inset 0 0 0 1px rgba(156, 203, 216, 0.22); }
 .ent-band-grid b { font-size: 15px; line-height: 1.3; font-weight: 600; max-width: 13ch; text-wrap: balance; }
+.ent-band-sub { margin-top: -18px; max-width: 26ch; font-size: 16.5px; line-height: 1.45; color: rgba(246, 244, 239, 0.74); text-wrap: balance; }
 .ent-btn--ghost { align-self: stretch; background: rgba(246, 244, 239, 0.08); color: var(--paper); box-shadow: inset 0 0 0 1px rgba(246, 244, 239, 0.28); }
 .ent-band .ent-btn--ghost { width: 100%; max-width: 380px; align-self: center; }
+
+/* ---- The marketplace: the agents as rows in one card --------------------- */
+.ent-eyebrow .ent-tag { margin-left: 8px; padding: 2px 8px; font-size: 10px; letter-spacing: 0.1em; vertical-align: 1px; }
+.ent-agents { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 4px; padding: 2px 18px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.ent-agent { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--hair); }
+.ent-agent:first-child { border-top: 0; }
+.ent-agent-i { width: 38px; height: 38px; margin-top: 1px; }
+.ent-agent-t { gap: 3px; }
+.ent-agent h4 { font-size: 16.5px; letter-spacing: -0.01em; }
+.ent-agent p { font-size: 15px; line-height: 1.45; }
+.ent-agent--you { outline: 0; }
+.ent-agent--you .ent-agent-i { background: none; box-shadow: inset 0 0 0 1.5px rgba(28, 42, 51, 0.16); }
+.ent-agent--you a { display: inline-flex; align-items: center; min-height: 32px; font-size: 15px; }
+/* The platform's own screen under the examples: a phone shows the chat half,
+   large enough to read. */
+.ent-sec--cont { margin-top: -6px; padding-bottom: 40px; }
+.ent-shot-frame { overflow: hidden; aspect-ratio: 3 / 2; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+.ent-shot img { width: 190%; max-width: none; border-radius: 0; box-shadow: none; }
+.ent-shot figcaption { font-size: 13px; line-height: 1.5; }
+/* The founder: his photo beside his name, his words under them. */
+.ent-who { grid-template-columns: 56px minmax(0, 1fr); gap: 16px 14px; align-items: center; }
+.ent-who-photo { grid-row: 1; width: 56px; height: 56px; }
+.ent-who figcaption { grid-row: 1; grid-column: 2; flex-direction: column; gap: 1px; font-size: 14.5px; line-height: 1.45; }
+.ent-who blockquote { grid-row: 2; grid-column: 1 / -1; gap: 12px; font-size: 16.5px; line-height: 1.5; }
 
 /* ---- Connections --------------------------------------------------------- */
 .hub { gap: 12px; margin-top: 2px; }

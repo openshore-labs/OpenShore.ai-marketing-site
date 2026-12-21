@@ -53,12 +53,13 @@
       </a>
       <a class="ent-badge ent-badge--top" href="/pricing/#design-partners"><span class="ent-pill-t"><span>Piloting now.</span> <span>Design with us.</span></span></a>
       {#- On a phone (founder, 2026-12-21) the header stays on screen and
-          carries Book a demo and a menu in place of the tab row and the
-          floating button. The menu is a details element, so it opens
+          carries the one ask (src/_data/pilot.js, its short form so the
+          row fits) and a menu in place of the tab row and the floating
+          button. The menu ends on the ask in full, then Book a demo. The menu is a details element, so it opens
           without the script; nav.js closes it on Escape or a tap on a link
           and holds the page still behind it. -#}
       <div class="ent-top-m m-only">
-        <a class="ent-btn ent-btn--primary ent-top-cta" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+        <a class="ent-btn ent-btn--primary ent-top-cta" href="{{ pilot.askHref }}">{{ pilot.askShort }}</a>
         <details class="ent-menu" data-menu>
           <summary aria-label="Menu"><span class="ent-menu-ico" aria-hidden="true"><i></i><i></i></span></summary>
           <div class="ent-menu-panel">
@@ -67,8 +68,8 @@
               <a href="{{ t.href }}"{% if page.url == t.href %} aria-current="page"{% endif %}>{{ t.label }}<svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 {%- endfor %}
             </nav>
-            <a class="ent-status" href="/pricing/#design-partners"><span class="ent-dot" aria-hidden="true"></span>Piloting now. Design with us.</a>
-            <a class="ent-btn ent-btn--primary ent-menu-cta" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+            <a class="ent-btn ent-btn--primary ent-menu-cta" href="{{ pilot.askHref }}">{{ pilot.ask }}</a>
+            <a class="ent-btn ent-menu-demo" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
             <nav class="ent-menu-legal" aria-label="Policies">{% for l in [["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Support", "/support/"]] %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% endfor %}</nav>
           </div>
         </details>
@@ -79,23 +80,24 @@
       <a href="{{ t.href }}"{% if page.url == t.href %} aria-current="page"{% endif %}>{{ t.label }}{% if t.locked %}<svg class="ent-tab-lock" viewBox="0 0 12 14" width="11" height="13" aria-label="sign-in needed" role="img"><rect x="1" y="6" width="10" height="7.5" rx="2" fill="currentColor"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{% endif %}</a>
 {%- endfor %}
     </div>
-      {#- Book a demo (founder, 2026-11-24): always in reach. On a desktop it
-          sits at the end of the sticky tab row; on a phone or tablet the
-          floating button below is the same link. -#}
-      <a class="ent-btn ent-btn--primary ent-tabs-cta" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+      {#- The one ask, always in reach (Book a demo from 2026-11-24; Become a
+          design partner since 2026-12-21, founder). On a desktop it sits at
+          the end of the sticky tab row; on a tablet the floating button
+          below is the same link. -#}
+      <a class="ent-btn ent-btn--primary ent-tabs-cta" href="{{ pilot.askHref }}">{{ pilot.ask }}</a>
     </div></nav>
 
     <main>
 {{ content | safe }}
     </main>
 
-    {#- The floating button (founder, 2026-11-20; "Book a demo" and always on
-        screen since 2026-11-24): on a phone or tablet it stays at the foot of
-        the screen on every page. On a desktop the tab row's button takes its
-        place. -#}
-    <a class="ent-btn ent-btn--primary ent-float" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+    {#- The floating button (founder, 2026-11-20; always on screen since
+        2026-11-24; the one ask since 2026-12-21): on a tablet it stays at
+        the foot of the screen on every page. On a desktop the tab row's
+        button takes its place, and on a phone the header's. -#}
+    <a class="ent-btn ent-btn--primary ent-float" href="{{ pilot.askHref }}">{{ pilot.ask }}</a>
     {#- A mail glyph on the same row, aligned right (founder, 2026-11-25). Opens
-        the same email as Book a demo for now. -#}
+        the Book a demo email. -#}
     <a class="ent-float-mail" href="{{ pilot.buttonHref }}" aria-label="Email Jack"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
     <footer class="ent-foot">

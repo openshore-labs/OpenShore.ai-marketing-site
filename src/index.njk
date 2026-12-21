@@ -5,9 +5,13 @@ permalink: /
 # as one." Keep it exactly as written, em dash included; it is on purpose.
 # scripts/check-copy.mjs allows this one line. Never swap the dash out.
 pageTitle: "OpenShore · Every Team — Every Agent. Working as one."
-pageDescription: "OpenShore gives your team AI agents built by domain experts for sales ops, finance, supply chain, and more, with one context across every app you use, so you grow your business, not your headcount. Now onboarding design partners."
+pageDescription: "OpenShore is a marketplace of AI agents built by domain experts for sales ops, finance, supply chain and more. They work alongside your team in one multiplayer AI workspace, so you grow your business, not your headcount. Now onboarding design partners."
 ---
-{#- OpenShore (founder, 2026-11-10): the pitch and the ask.
+{#- OpenShore (founder, 2026-11-10): the pitch and the ask. Since 2026-12-21
+    (founder, after a cold read) the page leads with the hook, the marketplace
+    of expert-built agents, then answers "where do they live": one multiplayer
+    AI workspace, shown by the examples. Then trust, once; the connected apps;
+    the growth curve; the founder; and one ask, the design partner offer.
     The site's home since 2026-11-16, word for word as it was at /enterprise/
     (founder: "a one-to-one replica"). How the product works is the platform
     page (/enterprise/platform/), led by the product tour. Since 2026-11-20
@@ -27,8 +31,11 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
             words below are the ring's letters, laid out here for the script;
             they never show as rows. Without the script nothing shows. Become a
             design partner (founder, 2026-11-24) stands under the film and
-            goes to the offer at the foot of Pricing. Book a demo, the
-            email, is the tab row's button and the floating one. -#}
+            goes to the offer at the foot of Pricing; since 2026-12-21 it is
+            the tab row's button and the floating one too (src/_data/pilot.js).
+            The headline names the hook: agents built by experts. Before
+            that, "Grow your business, not your headcount.", which the
+            page's description still ends on. -#}
         <div class="ent-hero-top">
           <div class="orb" data-orb aria-hidden="true">
             <p class="orb-row"><span class="orb-x">your </span><span class="orb-w">team</span><span class="orb-x">,</span></p>
@@ -41,8 +48,8 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
                 headline (2026-12-21); the second half of the headline takes
                 the sea colour there. -#}
             <a class="ent-status m-only" href="/pricing/#design-partners"><span class="ent-dot" aria-hidden="true"></span>Piloting now. Design with us.<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <h1 class="ent-h1--wide"><span class="ent-h1-a">Grow your business, <span class="ent-h1-b">not your headcount.</span></span></h1>
-            <p class="ent-lede">AI agents built by domain experts to work alongside your teams in sales ops, finance, supply chain, and more. They share one context across every app you use and run on any AI model. All on a private server in your own cloud.</p>
+            <h1 class="ent-h1--wide"><span class="ent-h1-a">AI agents built by <span class="ent-h1-b">the experts who do the job.</span></span></h1>
+            <p class="ent-lede">The OpenShore marketplace gives your team agents for sales ops, finance, supply chain and more, each built by a real expert. They work alongside your people in one multiplayer AI workspace. Open now to design partners.</p>
             </div>
           </div>
         </div>
@@ -53,7 +60,7 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
         {#- A phone shows these two right under the paragraph, above the
             film (2026-12-21); a desktop hides the row, as before. -#}
         <div class="ent-actions">
-          <a class="ent-btn ent-btn--primary" href="/pricing/#design-partners">Become a design partner</a>
+          <a class="ent-btn ent-btn--primary" href="{{ pilot.askHref }}">{{ pilot.ask }}</a>
           <a class="ent-link" href="/enterprise/platform/">See the platform<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </section>
@@ -73,33 +80,11 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
         </div>
       </div>
 
-      {#- What OpenShore is, in plain English (founder, 2026-11-30): the
-          founder's party pitch, three beats, right under the opening and
-          before the demos, so a visitor reads "experts on call" and then
-          watches one work. -#}
-      <section class="ent-sec" aria-labelledby="what-h">
-        <h2 class="ent-eyebrow" id="what-h">What OpenShore is</h2>
-        <div class="ent-say"><h3 class="ent-h">Your team and expert AI agents, working as one.</h3> <p class="ent-body">One workspace for chat, projects, tasks and AI, connected to every app you use.</p></div>
-        <div class="ent-three ent-two">
-          <div class="ent-card">
-            <h3>One place to work.</h3>
-            <ul>
-              <li>Chat, projects, tasks and AI in one app</li>
-              <li>Connected to your business apps, with one shared context across all of them</li>
-              <li>Any AI model, on a private server in your own cloud</li>
-            </ul>
-          </div>
-          <div class="ent-card">
-            <h3>Experts on call.</h3>
-            <ul>
-              <li>Each agent is built by a real expert in their field</li>
-              <li>It carries their rhythms, voice, thinking, plays and documents</li>
-              <li>Your whole company has access, anytime</li>
-              <li>Experts run their agents from a Creator Studio</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+{#- What OpenShore is (founder, 2026-11-30: the party pitch in two cards, One
+    place to work and Experts on call) is now the two sections below
+    (2026-12-21): the experts lead as the marketplace, and the one place to
+    work is where the examples play. -#}
+{% include "ent-market.njk" %}
 
 {#- Every agent on the home page, behind tabs (founder, 2026-11-24, after a
     cold read took the commission example alone to mean OpenShore is only
@@ -109,9 +94,23 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
     a zoom back out. -#}
 {%- set demoApp = true -%}
 {% include "ent-demos.njk" %}
+
+      {#- One screen of the platform under the examples (2026-12-21), the
+          first of the Platform page's own: a chat between two people and an
+          agent that becomes a project. It carries on from the section above,
+          so it has no title of its own. A phone shows the chat half. -#}
+      <section class="ent-sec ent-sec--cont" aria-label="The workspace">
+        <figure class="ent-shot">
+          <div class="ent-shot-frame"><img src="/enterprise/flow/chat-to-project.jpg" alt="A chat called Shelf reset plan, between two teammates and the Supply chain agent, beside the new project it sets up, with its name, members, milestones, tasks and sources filled in." width="1600" height="805" loading="lazy" decoding="async" /></div>
+          <figcaption class="ent-note">Two teammates and the Supply chain agent in one chat, which becomes a project with its members, milestones and sources set. Example data.</figcaption>
+        </figure>
+        <a class="ent-link" href="/enterprise/platform/">See the platform<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </section>
+
 {% include "ent-trust-band.njk" %}
 {% include "ent-connections.njk" %}
 {% include "ent-growth.njk" %}
+{% include "ent-founder-note.njk" %}
 
 {% include "ent-partner.njk" %}
 

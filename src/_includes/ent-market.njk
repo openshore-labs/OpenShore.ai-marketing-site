@@ -1,0 +1,32 @@
+{#- The marketplace (founder, 2026-12-21): the hook, right under the opening.
+    One card for each agent, from src/_data/entDemos.js (its tab name, its
+    icon and its one line), so the cards and the examples below cannot drift.
+    It is open to design partners, and the tag says so; say nothing wider
+    until the founder does. A card shows who built its agent only when the
+    data names a real person (`by`); none is named yet, and none is invented.
+    The last card is for the other side of the marketplace: an expert who
+    would build an agent, sent to Studio. No prices here; Pricing has them. -#}
+      <section class="ent-sec ent-market" id="marketplace" aria-labelledby="market-h">
+        <h2 class="ent-eyebrow" id="market-h">The marketplace <span class="ent-tag">Open to design partners</span></h2>
+        <div class="ent-say"><h3 class="ent-h">Expert agents, ready to work.</h3> <p class="ent-body">Each one is built by a real expert in their field and carries their thinking, plays and documents.</p></div>
+        <ul class="ent-agents" role="list">
+{%- for d in entDemos %}
+          <li class="ent-agent">
+            <span class="ent-agent-i" aria-hidden="true"><svg viewBox="0 0 24 24">{{ d.icon | safe }}</svg></span>
+            <div class="ent-agent-t">
+              <h4>{{ d.tab }}</h4>
+              <p>{{ d.more }}</p>
+              {% if d.by %}<p class="ent-agent-by">Built by <b>{{ d.by.name }}</b>, {{ d.by.line }}</p>{% endif %}
+            </div>
+          </li>
+{%- endfor %}
+          <li class="ent-agent ent-agent--you">
+            <span class="ent-agent-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" /></svg></span>
+            <div class="ent-agent-t">
+              <h4>Are you an expert?</h4>
+              <p>Turn what you know into an agent that does the work.</p>
+              <a href="/studio/">Build one in Studio</a>
+            </div>
+          </li>
+        </ul>
+      </section>

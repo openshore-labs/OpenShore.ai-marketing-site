@@ -14,8 +14,8 @@ import site from "./site.js";
 const spots = 5;
 const taken = 0;
 
-// The main button, Book a demo, opens an email to the founder (2026-11-24),
-// with a few lines to fill in. It used to go to the offer on Pricing.
+// Book a demo opens an email to the founder (2026-11-24), with a few lines
+// to fill in.
 const subject = "OpenShore demo";
 const body = [
   "Hi Jack,",
@@ -35,9 +35,18 @@ export default {
   open: taken < spots,
   showCount: taken >= 1 && taken < spots,
   setupFee: "$5,000",
-  // The main button (founder, 2026-11-24): under the home page headline, at
-  // the end of the tab row on a desktop, and floating on a phone. Before that
-  // "Become a design partner. Book a demo.", and "Apply for a free pilot".
+  // The one ask (founder, 2026-12-21, after a cold read found two asks
+  // competing): Become a design partner, to the offer at the foot of Pricing.
+  // It is the header's button on a phone (the short form there, so the row
+  // fits), the tab row's on a desktop, the floating one on a tablet and the
+  // home page's own.
+  ask: "Become a design partner",
+  askShort: "Join the pilot",
+  askHref: "/pricing/#design-partners",
+  // The second ask: Book a demo, an email to the founder. The main button
+  // from 2026-11-24 to 2026-12-21; now in the phone menu and the offer.
+  // Before that "Become a design partner. Book a demo.", and "Apply for a
+  // free pilot".
   button: "Book a demo",
   buttonHref: `mailto:${site.enterpriseContact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
 };

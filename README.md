@@ -262,9 +262,10 @@ content lives change on every screen; layout changes only below 760px.
   `enterprise.css`, and restyles the same markup. A desktop never reads it.
   Pieces that exist only for the phone carry `.m-only`, which
   `enterprise.css` hides from 760px up.
-- **The header stays on screen** with the mark, Book a demo and a menu. It
-  replaces the tab row, the status pill and the floating Book a demo and mail
-  buttons on a phone (Book a demo is still always on screen, the 2026-11-24
+- **The header stays on screen** with the mark, a button and a menu (the
+  button was Book a demo; see The marketplace leads, below). It
+  replaces the tab row, the status pill and the floating button and mail
+  glyph on a phone (the main ask is still always on screen, the 2026-11-24
   rule). The menu is a `details` element, so it works without scripts;
   `nav.js` closes it on Escape or a tap on a link and holds the page still
   behind it. The frosted bar is a pseudo-element on purpose: a blur on the
@@ -306,6 +307,50 @@ content lives change on every screen; layout changes only below 760px.
 - Checked at 320, 360, 393, 430, 600 and 740px, with Reduce Motion, and
   with scripts off. OS Code by OpenShore's pages (`/os-code/`, the dark
   frame) are not part of this pass.
+
+## The marketplace leads (2026-12-21)
+
+After a cold read, the founder set the positioning: the hook is the agent
+marketplace, and the multiplayer AI workspace is where the agents live. This
+replaces the 2026-11-24 bet above (sell the agents, do not pitch the
+platform) and the headline with it. On every screen:
+
+- **The headline** is "AI agents built by the experts who do the job." The
+  paragraph under it names the marketplace, the multiplayer AI workspace and
+  that it is open now to design partners. "Grow your business, not your
+  headcount." stays as the end of the page's description and the site's
+  default description, which now open on the marketplace. The program PDF
+  (`partnerProgram.js`) keeps its earlier sentence until it is next rendered.
+- **The marketplace is open to design partners, and the site says only
+  that** (founder, 2026-12-21). `_includes/ent-market.njk` shows one card
+  for each agent, read from `src/_data/entDemos.js` (`tab`, `icon`, `more`),
+  under a tag that says "Open to design partners". A card shows "Built by"
+  only when the data names a real person (`by`); none is named yet and none
+  is invented. The last card sends an expert to Studio. No prices there.
+- **Multiplayer is one word**, and it describes the workspace; it is not the
+  headline. The examples are now "Where they work", titled "They work where
+  your team works.", and Platform's opening names the multiplayer AI
+  workspace. Under the examples sits the first of Platform's own screens (a
+  chat between two people and an agent that becomes a project).
+- **Trust is said once on the home page**, approval first: "Agents propose.
+  People approve.", then the private cloud, then the four titles from
+  `secPoints.js` (`lead` puts approval first). A phone draws it as the dark
+  band, a desktop as four cards. The opening paragraph no longer carries the
+  private cloud.
+- **One ask**: Become a design partner (`pilot.ask`, to the offer on
+  Pricing) is the tab row's button, the floating one and the phone header's
+  (as "Join the pilot", so the row fits). Book a demo, the main button from
+  2026-11-24, is the second ask: in the phone menu and a link in the offer.
+- **The founder is on the home page** (`_includes/ent-founder-note.njk`):
+  his photo and the first and last paragraphs of his profile, word for word
+  from `growWithUs.js`, above the offer. The growth chart stays last before
+  them.
+- **The home page, top to bottom**: the opening, the marketplace, where they
+  work (the examples and one screen), trust, Connections, the growth curve,
+  the founder, the offer. The two What OpenShore is cards are gone; their
+  points are the marketplace and workspace sections.
+- The menu's page lock clips the root only (a clipped body carried the
+  sticky header off screen when the menu opened partway down a page).
 
 ## Build
 

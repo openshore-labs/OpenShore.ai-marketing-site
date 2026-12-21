@@ -15,8 +15,13 @@
 //   why       the line under the example (founder, 2026-11-19): the evidence
 //             that the problem is common, and who usually handles it. Only
 //             a figure checked against its source goes here.
-//   more      the home page's one line for this bot (every bot but
-//             RevOps, whose example plays there in full)
+//   more      the home page's one line for this agent, on its card in the
+//             marketplace section (_includes/ent-market.njk, 2026-12-21)
+//   icon      the inside of a 24 by 24 svg for that card, drawn with a stroke
+//   by        optional, { name, line }: the expert who built the agent and
+//             one line of what they have done. The card shows "Built by"
+//             only when this is set, and only a real person who has agreed
+//             to be named goes here. None is set yet (founder, 2026-12-21).
 //   also      optional: one more job this bot does, shown under the why
 //             line (founder, 2026-11-19: the Finance bot drafts the monthly
 //             board pack).
@@ -44,6 +49,7 @@ export default [
   // operations and a commission analyst who works the dispute queue.
   {
     id: "rev",
+    icon: '<path d="M3.5 17l5.5-5.5 4 4 7.5-7.5" /><path d="M15 8h5.5v5.5" />',
     tab: "Sales ops",
     eyebrow: "Let’s say a salesperson’s commission comes up short.",
     channel: "sales",
@@ -56,6 +62,7 @@ export default [
     ],
     stamp: "Asked at 10:02. Fixed at 10:04.",
     lead: "That approval is now a rule.",
+    more: "Finds why a commission came up short and fixes it once your revenue owner approves.",
     why: "56% of companies have error-prone commission calculations (Palette, The State of Sales Compensation, 2023). Catching them usually takes sales operations and a commission analyst.",
   },
   // A stockout that is really a wrong inventory record (a receipt booked to
@@ -68,6 +75,7 @@ export default [
   // checks and cycle counts.
   {
     id: "inv",
+    icon: '<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" /><path d="M4 8.5 12 13l8-4.5M12 13v7" />',
     tab: "Supply chain",
     eyebrow: "Let’s say a best seller is about to run out.",
     channel: "ops",
@@ -92,6 +100,7 @@ export default [
   // matches each deduction to its promotion and disputes the rest.
   {
     id: "fin",
+    icon: '<rect x="3.5" y="6" width="17" height="12" rx="2.5" /><circle cx="12" cy="12" r="2.5" /><path d="M7 10v4M17 10v4" />',
     tab: "Finance",
     eyebrow: "Let’s say a retailer pays an invoice short.",
     channel: "finance",
@@ -116,6 +125,7 @@ export default [
   // monthly budget review.
   {
     id: "plan",
+    icon: '<rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M4 10h16M8.5 3v4M15.5 3v4" />',
     tab: "Planning",
     eyebrow: "Let’s say marketing is running over budget.",
     channel: "leadership",
@@ -141,6 +151,7 @@ export default [
   // weekly business review and chases each variance.
   {
     id: "pa",
+    icon: '<path d="M5 20v-8M12 20V5M19 20v-5" />',
     tab: "Analytics",
     eyebrow: "Let’s say margin dips and nobody knows why.",
     channel: "leadership",
