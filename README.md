@@ -292,7 +292,7 @@ content lives change on every screen; layout changes only below 760px.
   screen (`_includes/ent-growth.njk`). About now opens on the mission, its
   h1.
 - **The home page on a phone**, top to bottom: the ring on a wash of the sea,
-  the status line, the headline with its second half in the sea colour, the
+  the headline with its second half in the sea colour, the
   paragraph, Become a design partner and See the platform, the film, the
   connected apps passing in one line (names from `connections.js`, no
   logos), what OpenShore is, the examples, a dark band with the Security
@@ -315,7 +315,11 @@ marketplace, and the multiplayer AI workspace is where the agents live. This
 replaces the 2026-11-24 bet above (sell the agents, do not pitch the
 platform) and the headline with it. On every screen:
 
-- **The headline** is "AI agents built by the experts who do the job." The
+- **The headline** is "Expert AI agents that work alongside your team."
+  (founder, 2026-12-21; it replaced "AI agents built by the experts who do
+  the job.", which left open whose job, and said how the agents are made
+  rather than what a team gets). The marketplace section under it is titled
+  "Pick the agents your team needs." so "expert" is not said twice. The
   paragraph under it names the marketplace, the multiplayer AI workspace and
   that it is open now to design partners. "Grow your business, not your
   headcount." stays as the end of the page's description and the site's
@@ -368,8 +372,10 @@ they were.
   design partner, filled. It is still two pieces of markup (`.ent-top` and
   `.ent-tabs`); the tab row is pulled up over the header. Book a demo leaves
   the bar under 1140px and the main button reads "Join the pilot" under
-  900px, so the six pages always fit. The status pill moved from the bar to
-  above the home headline, and the floating button and mail glyph are gone
+  900px, so the six pages always fit. The status pill ("Piloting now.
+  Design with us.") is gone from every screen (founder, 2026-12-21: the
+  headline's paragraph already says the marketplace is open to design
+  partners), and the floating button and mail glyph are gone
   on a desktop, since the bar never leaves.
 - **Two hairlines frame the column**, top to bottom, and each section is cut
   off by one across it. The dark band and the wash behind the ring are the
