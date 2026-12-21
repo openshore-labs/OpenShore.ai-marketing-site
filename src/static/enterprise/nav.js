@@ -21,3 +21,47 @@
   window.addEventListener('resize', edges);
   edges();
 })();
+
+// The header on a phone (founder, 2026-12-21): it stays on screen with Book a
+// demo and a menu. The menu is a details element, so it opens and closes
+// without this script; here it also closes on Escape, on a tap on one of its
+// links and when the screen grows to a desktop, and the page behind it holds
+// still while it is open. The header draws its rule once the page has
+// scrolled under it.
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var top = document.querySelector('.ent-top');
+  var menu = document.querySelector('[data-menu]');
+  if (top) {
+    var stuck = function () { var y = window.scrollY > 4; top.classList.toggle('is-stuck', y); top.classList.toggle('is-top', !y); };
+    window.addEventListener('scroll', stuck, { passive: true });
+    stuck();
+  }
+  if (!menu) return;
+  var summary = menu.querySelector('summary');
+  function sync() {
+    root.classList.toggle('ent-menu-open', menu.open);
+    if (summary) summary.setAttribute('aria-label', menu.open ? 'Close menu' : 'Menu');
+  }
+  function close(focus) {
+    if (!menu.open) return;
+    menu.open = false;
+    sync();
+    if (focus && summary) summary.focus();
+  }
+  menu.addEventListener('toggle', sync);
+  menu.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a && menu.contains(a)) close(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+  if (window.matchMedia) {
+    var wide = window.matchMedia('(min-width: 760px)');
+    var onWide = function () { if (wide.matches) close(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else if (wide.addListener) wide.addListener(onWide);
+  }
+  // Coming back to the page from the back button, the menu is shut.
+  window.addEventListener('pageshow', function () { close(false); });
+})();

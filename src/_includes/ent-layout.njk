@@ -35,6 +35,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-standard.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/enterprise/enterprise.css?v={{ rev.entCss }}" />
+    {#- The phone layout (founder, 2026-12-21): its own sheet, loaded below
+        760px only, so the desktop design is untouched by it. -#}
+    <link rel="stylesheet" href="/enterprise/mobile.css?v={{ rev.entMobileCss }}" media="(max-width: 759px)" />
   </head>
   <body>
     <header class="ent-top">
@@ -49,6 +52,27 @@
         <span><b>OpenShore</b></span>
       </a>
       <a class="ent-badge ent-badge--top" href="/pricing/#design-partners"><span class="ent-pill-t"><span>Piloting now.</span> <span>Design with us.</span></span></a>
+      {#- On a phone (founder, 2026-12-21) the header stays on screen and
+          carries Book a demo and a menu in place of the tab row and the
+          floating button. The menu is a details element, so it opens
+          without the script; nav.js closes it on Escape or a tap on a link
+          and holds the page still behind it. -#}
+      <div class="ent-top-m m-only">
+        <a class="ent-btn ent-btn--primary ent-top-cta" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+        <details class="ent-menu" data-menu>
+          <summary aria-label="Menu"><span class="ent-menu-ico" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="ent-menu-panel">
+            <nav class="ent-menu-nav" aria-label="Menu">
+{%- for t in entTabs %}
+              <a href="{{ t.href }}"{% if page.url == t.href %} aria-current="page"{% endif %}>{{ t.label }}<svg viewBox="0 0 8 14" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+{%- endfor %}
+            </nav>
+            <a class="ent-status" href="/pricing/#design-partners"><span class="ent-dot" aria-hidden="true"></span>Piloting now. Design with us.</a>
+            <a class="ent-btn ent-btn--primary ent-menu-cta" href="{{ pilot.buttonHref }}">{{ pilot.button }}</a>
+            <nav class="ent-menu-legal" aria-label="Policies">{% for l in [["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Support", "/support/"]] %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% endfor %}</nav>
+          </div>
+        </details>
+      </div>
     </header>
     <nav class="ent-tabs" aria-label="OpenShore"><div class="ent-tabs-bar"><div class="ent-tabs-row">
 {%- for t in entTabs %}
@@ -75,9 +99,10 @@
     <a class="ent-float-mail" href="{{ pilot.buttonHref }}" aria-label="Email Jack"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
     <footer class="ent-foot">
-      <nav class="ent-foot-site" aria-label="OpenShore pages">{% for t in entTabs %}{% if not loop.first %} · {% endif %}<a href="{{ t.href }}"{% if page.url == t.href %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</nav>
+      <a class="ent-brand ent-foot-brand m-only" href="/" aria-label="OpenShore, home">{% include "ill-mark.njk" %}<span><b>OpenShore</b></span></a>
+      <nav class="ent-foot-site" aria-label="OpenShore pages">{% for t in entTabs %}{% if not loop.first %}<span class="ent-sep"> · </span>{% endif %}<a href="{{ t.href }}"{% if page.url == t.href %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</nav>
       <span>OpenShore is a product of <a href="{{ site.parentUrl }}">{{ site.parentName }}</a>.</span>
-      <nav aria-label="Policies">{% for l in [["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Support", "/support/"]] %}{% if not loop.first %} · {% endif %}<a href="{{ l[1] }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>{% endfor %}</nav>
+      <nav class="ent-foot-legal" aria-label="Policies">{% for l in [["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Support", "/support/"]] %}{% if not loop.first %}<span class="ent-sep"> · </span>{% endif %}<a href="{{ l[1] }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>{% endfor %}</nav>
     </footer>
     <script src="/enterprise/nav.js?v={{ rev.entNav }}" defer></script>
     <script src="/enterprise/illus.js?v={{ rev.entIllus }}" defer></script>

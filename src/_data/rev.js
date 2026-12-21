@@ -35,6 +35,8 @@ export default {
   filmTitle: rev("src/static/film/openshore-film-title.jpg"),
   // The enterprise page (/enterprise/): its stylesheet and the two film posters.
   entCss: rev("src/static/enterprise/enterprise.css"),
+  // The phone layout, loaded below 760px only (2026-12-21).
+  entMobileCss: rev("src/static/enterprise/mobile.css"),
   entPromoPoster: rev("src/static/enterprise/promo-poster.jpg"),
   entPartnerPdf: rev("src/static/enterprise/openshore-design-partner-program.pdf"),
   entTourPoster: rev("src/static/enterprise/tour-poster.jpg"),

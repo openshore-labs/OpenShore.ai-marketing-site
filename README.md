@@ -250,6 +250,63 @@ Then, the same day (founder):
   (needs Playwright with Chromium). Re-render and commit it whenever the
   program, the prices or `pilot.js` change.
 
+## Phone layout (2026-12-21)
+
+The founder asked for the phone version to be rebuilt to the structure of
+stripe.com's phone site, keeping OpenShore's own paper, ink and sea colours,
+the mark and the turning ring. The rule for this pass: wording and where
+content lives change on every screen; layout changes only below 760px.
+
+- **Its own stylesheet.** `src/static/enterprise/mobile.css` loads below
+  760px only (`media` on its link in `ent-layout.njk`), after
+  `enterprise.css`, and restyles the same markup. A desktop never reads it.
+  Pieces that exist only for the phone carry `.m-only`, which
+  `enterprise.css` hides from 760px up.
+- **The header stays on screen** with the mark, Book a demo and a menu. It
+  replaces the tab row, the status pill and the floating Book a demo and mail
+  buttons on a phone (Book a demo is still always on screen, the 2026-11-24
+  rule). The menu is a `details` element, so it works without scripts;
+  `nav.js` closes it on Escape or a tap on a link and holds the page still
+  behind it. The frosted bar is a pseudo-element on purpose: a blur on the
+  header itself would trap the menu's full-screen panel inside the bar.
+- **A section opens with one sentence**: a claim in ink, what backs it in
+  grey. The two sit in `.ent-say`, which is `display: contents` on a desktop
+  (they stack as before) and one running sentence on a phone. The small caps
+  label stays above it; a label with no sentence under it is drawn as the
+  title.
+- **Titles say what the reader gets** (founder: "Why we build it" was a
+  weird frame for a title; use Stripe's voice as the standard). Changed on
+  every screen: "Why we build it" is "The growth curve", titled "Scale past
+  the crises every startup hits."; the examples are "Agents at work" under
+  "AI agents that run your operations."; Connections is "Connect the tools
+  you already use."; What OpenShore is gains "Your team and expert AI
+  agents, working as one."; Platform's One workspace gains "Take work from a
+  first chat to a live dashboard.", its three steps are "Spin up a project
+  from any chat", "Automate the work that repeats" and "Trace every number
+  to its source", "An agent for each corporate function." is "An expert
+  agent for every function.", and Built to be trusted gains "Agents propose.
+  People approve."; Studio's is "Turn what you know into an agent that does
+  the work."
+- **The growth chart is back on the home page**, below Connections, on every
+  screen (`_includes/ent-growth.njk`). About now opens on the mission, its
+  h1.
+- **The home page on a phone**, top to bottom: the ring on a wash of the sea,
+  the status line, the headline with its second half in the sea colour, the
+  paragraph, Become a design partner and See the platform, the film, the
+  connected apps passing in one line (names from `connections.js`, no
+  logos), what OpenShore is, the examples, a dark band with the Security
+  page's headline and four of its cards' titles, Connections, the growth
+  chart, the offer.
+- **The security cards' words live in `src/_data/secPoints.js`**, read by
+  the Security page and the home page's band, so the two cannot drift. The
+  band adds no claim of its own.
+- Security's cards and About's principles lose their boxes on a phone (an
+  icon or a number, a title, a line, a hairline between); Pricing's groups
+  and Platform's steps become cards.
+- Checked at 320, 360, 393, 430, 600 and 740px, with Reduce Motion, and
+  with scripts off. OS Code by OpenShore's pages (`/os-code/`, the dark
+  frame) are not part of this pass.
+
 ## Build
 
 ```

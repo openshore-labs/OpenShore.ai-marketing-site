@@ -1,0 +1,343 @@
+/* OpenShore on a phone (founder, 2026-12-21). Loaded below 760px only
+   (ent-layout.njk), after enterprise.css, so everything here restyles the
+   same markup for a small screen and a desktop never reads it.
+
+   The shape follows the pattern the founder named as the standard: a quiet
+   header that stays on screen (the mark, one button, a menu), a large
+   left-aligned headline, each section opened by one sentence (a claim in
+   ink, what backs it in grey), content in flat cards with a hairline, one
+   full-width dark band, and full-width buttons. The paper, ink and sea
+   colours, Inter, the mark and the turning ring are the site's own. */
+
+:root {
+  --hair: rgba(28, 42, 51, 0.1);
+  --card: #fdfcf9;
+  --top-h: 56px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 0 0 1px var(--hair), 0 1px 2px rgba(28, 42, 51, 0.04), 0 10px 28px -18px rgba(28, 52, 64, 0.22);
+}
+html { scroll-padding-top: calc(var(--top-h) + 16px); }
+body { font-size: 16px; line-height: 1.55; }
+
+/* ---- The header: the mark, Book a demo and the menu ---------------------- */
+.ent-top {
+  position: sticky; top: 0; z-index: 50; max-width: none; gap: 12px;
+  height: calc(var(--top-h) + env(safe-area-inset-top, 0px));
+  padding-block: env(safe-area-inset-top, 0px) 0;
+}
+/* The frosted bar is its own layer: a blur on the header itself would trap
+   the menu's full-screen panel inside the bar. */
+.ent-top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(246, 244, 239, 0.8);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px);
+  box-shadow: 0 1px 0 transparent; transition: box-shadow 240ms ease, background-color 240ms ease;
+}
+.ent-top.is-stuck::before { box-shadow: 0 1px 0 var(--hair); }
+/* At the very top of a page the bar is clear, so the page's opening runs up
+   under it (nav.js marks it; without the script it stays frosted). */
+.ent-top.is-top::before { background: rgba(246, 244, 239, 0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ent-menu-open .ent-top::before { background: var(--paper); box-shadow: 0 1px 0 var(--hair); }
+.ent-brand { font-size: 17px; gap: 9px; letter-spacing: -0.01em; }
+.ent-brand span { font-size: 17px; }
+.ent-badge--top, .ent-tabs, .ent-float, .ent-float-mail { display: none; }
+.ent-top-m { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.ent-top .ent-top-cta { min-height: 36px; padding: 0 15px; font-size: 14px; white-space: nowrap; }
+.ent-menu > summary {
+  list-style: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 36px;
+  border-radius: 11px; background: var(--card); box-shadow: 0 0 0 1px var(--hair), 0 1px 2px rgba(28, 42, 51, 0.06);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms ease;
+}
+.ent-menu > summary::-webkit-details-marker { display: none; }
+.ent-menu > summary:active { transform: scale(0.94); }
+.ent-menu > summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.ent-menu-ico { position: relative; width: 16px; height: 9px; }
+.ent-menu-ico i { position: absolute; left: 0; right: 0; height: 1.75px; border-radius: 2px; background: var(--ink); transition: transform 300ms var(--ease); }
+.ent-menu-ico i:first-child { top: 0; }
+.ent-menu-ico i:last-child { bottom: 0; }
+.ent-menu[open] .ent-menu-ico i:first-child { transform: translateY(3.6px) rotate(45deg); }
+.ent-menu[open] .ent-menu-ico i:last-child { transform: translateY(-3.6px) rotate(-45deg); }
+.ent-menu-panel {
+  position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--top-h) + env(safe-area-inset-top, 0px));
+  display: flex; flex-direction: column; gap: 20px; overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px var(--gutter) calc(28px + env(safe-area-inset-bottom, 0px)) var(--gutter);
+  background: var(--paper); animation: ent-menu-in 320ms var(--ease);
+}
+.ent-menu-nav { display: flex; flex-direction: column; }
+.ent-menu-nav a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 58px;
+  border-bottom: 1px solid var(--hair); font-size: 21px; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink); text-decoration: none; animation: ent-menu-row 420ms var(--ease) backwards;
+}
+.ent-menu-nav a:nth-child(2) { animation-delay: 30ms; }
+.ent-menu-nav a:nth-child(3) { animation-delay: 60ms; }
+.ent-menu-nav a:nth-child(4) { animation-delay: 90ms; }
+.ent-menu-nav a:nth-child(5) { animation-delay: 120ms; }
+.ent-menu-nav a:nth-child(6) { animation-delay: 150ms; }
+.ent-menu-nav a svg { color: rgba(28, 42, 51, 0.35); }
+.ent-menu-nav a[aria-current="page"] { color: var(--sea); }
+.ent-menu-nav a[aria-current="page"] svg { color: var(--sea); }
+.ent-menu-cta { justify-content: center; min-height: 50px; margin-top: auto; }
+.ent-menu-legal { display: flex; justify-content: center; gap: 22px; font-size: 14px; }
+.ent-menu-legal a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+.ent-menu-open, .ent-menu-open body { overflow: hidden; }
+@keyframes ent-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes ent-menu-row { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* The status line: the header's pill on a desktop, over the headline here. */
+.ent-status {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 32px; padding: 0 12px 0 11px;
+  border-radius: 999px; background: rgba(253, 252, 249, 0.7); box-shadow: 0 0 0 1px var(--hair);
+  font-size: 13px; font-weight: 600; color: var(--sea); text-decoration: none; white-space: nowrap;
+}
+.ent-status .ent-dot { position: relative; width: 7px; height: 7px; background: var(--wave); }
+.ent-status .ent-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: var(--wave); opacity: 0; animation: ent-pulse 2.6s ease-out infinite; }
+.ent-status .ent-chev { width: 5px; height: 9px; opacity: 0.7; }
+@keyframes ent-pulse { 0% { opacity: 0.45; transform: scale(0.4); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+
+/* ---- Type ---------------------------------------------------------------- */
+.ent-hero { padding-block: 20px 28px; gap: 22px; }
+.ent-hero h1, .ent-hero h1.ent-h1--wide { font-size: clamp(29px, 8.6vw, 38px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 640; max-width: none; }
+.ent-lede { font-size: 17px; line-height: 1.5; }
+.ent-eyebrow { font-size: 12px; line-height: 1.3; letter-spacing: 0.11em; }
+/* A section with no sentence under its label: the label is its title. */
+.ent-eyebrow:not(:has(+ .ent-say, + .ent-h, + .ent-statement)) { font-size: 23px; line-height: 1.2; letter-spacing: -0.025em; text-transform: none; color: var(--ink); font-weight: 640; }
+.ent-say, .ent-h, .ent-statement { font-size: 23px; line-height: 1.26; letter-spacing: -0.025em; max-width: 30ch; }
+.ent-say { display: block; }
+.ent-say > .ent-h, .ent-say > .ent-body { display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; max-width: none; }
+.ent-h, .ent-say > .ent-h { font-weight: 640; color: var(--ink); text-wrap: pretty; }
+.ent-say > .ent-body { font-weight: 500; color: var(--muted); }
+.ent-statement { font-weight: 600; text-wrap: pretty; }
+.ent-eyebrow + .ent-say, .ent-eyebrow + .ent-h, .ent-eyebrow + .ent-statement { margin-top: -6px; }
+.ent-body { font-size: 16.5px; line-height: 1.55; }
+.ent-checks { font-size: 16px; gap: 11px; }
+.ent-checks li { padding-left: 28px; }
+.ent-checks li::before { left: 3px; width: 11px; height: 6.5px; border-width: 0 0 2px 2px; }
+
+/* ---- Sections, cards and buttons ----------------------------------------- */
+.ent-sec, .ent-films { padding-block: 40px; border-top: 0; gap: 20px; }
+.ent-sec--first { padding-top: 28px; }
+.ent-card, .ent-worker, .ent-phases > li, .ent-film, .ent-chart-frame, .ill-bill, .hub-core, .cd-chat, .pv { box-shadow: var(--shadow); }
+.ent-card, .ent-phases > li { background: var(--card); border-radius: 16px; padding: 20px; }
+.ent-three { gap: 12px; }
+.ent-card h3 { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 6px; }
+.ent-card ul { gap: 0; margin: 0; }
+.ent-card li { padding: 11px 0 11px 22px; border-top: 1px solid var(--hair); font-size: 15.5px; }
+.ent-card li:last-child { padding-bottom: 0; }
+.ent-card li::before { left: 3px; top: calc(11px + 0.52em); width: 6px; height: 6px; background: var(--wave); }
+/* The two cards that say what OpenShore is each carry a small picture of it. */
+.ent-two .ent-card { position: relative; }
+.ent-two .ent-card h3 { padding-right: 44px; min-height: 34px; display: flex; align-items: center; }
+.ent-two .ent-card::after {
+  content: ""; position: absolute; right: 18px; top: 18px; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--sea-soft) center / 19px 19px no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a66' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.6'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.6'/%3E%3C/svg%3E");
+}
+.ent-two .ent-card:nth-child(2)::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a66' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5a7.5 7.5 0 0 1 15 0'/%3E%3Cpath d='m16.5 4.5 1.4 1.4 2.6-2.8'/%3E%3C/svg%3E");
+}
+
+.ent-actions { width: 100%; gap: 10px 20px; padding-top: 2px; align-items: center; }
+.ent-btn { min-height: 48px; padding: 0 22px; justify-content: center; white-space: nowrap; }
+.ent-actions .ent-btn:only-child, .ent-sec .ent-actions .ent-btn { flex: 1 1 0; }
+/* The main button points on: a small chevron, as the links have. */
+.ent-btn--primary:not(.ent-top-cta)::after, .ent-btn--ghost::after {
+  content: ""; width: 6px; height: 6px; margin: 0 0 0 1px; border-top: 1.8px solid currentColor; border-right: 1.8px solid currentColor;
+  transform: rotate(45deg); opacity: 0.85; flex: none;
+}
+.ent-link { min-height: 44px; }
+.ent-link .ent-chev { transition: transform 200ms ease; }
+.ent-link:active .ent-chev { transform: translateX(3px); }
+
+/* ---- The home page's opening --------------------------------------------- */
+/* A wash of the sea behind the ring, from under the header down past the
+   headline. */
+.ent-hero--lead { position: relative; padding-top: 6px; gap: 24px; }
+.ent-hero--lead::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(-1 * (var(--top-h) + env(safe-area-inset-top, 0px))); height: 560px;
+  left: calc(-1 * var(--gutter)); right: calc(-1 * max(20px, env(safe-area-inset-right, 0px)));
+  background:
+    radial-gradient(72% 50% at 50% 31%, rgba(132, 196, 212, 0.42), rgba(132, 196, 212, 0) 72%),
+    radial-gradient(64% 46% at 100% 0%, rgba(75, 144, 163, 0.26), rgba(75, 144, 163, 0) 72%),
+    radial-gradient(58% 42% at 0% 6%, rgba(170, 214, 224, 0.34), rgba(170, 214, 224, 0) 70%);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent);
+}
+.ent-hero--lead .ent-hero-top { gap: 6px; order: 1; }
+.ent-hero--lead .orb { margin-top: -4px; margin-bottom: -2px; }
+.ent-hero--lead .ent-hero-text { gap: 16px; }
+.ent-hero--lead h1.ent-h1--wide { font-size: clamp(31px, 9.5vw, 42px); line-height: 1.04; letter-spacing: -0.04em; }
+.ent-h1-b { display: block; color: var(--sea); background: linear-gradient(100deg, #2f5a66 10%, #4b90a3 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.08em; }
+.ent-hero h1.ent-h1--wide + .ent-lede { margin-top: 0; }
+.ent-hero--lead > .ent-actions { order: 2; }
+.ent-film--hero + .ent-actions { justify-content: flex-start; }
+.ent-hero--lead .ent-film--hero { order: 3; margin-top: 8px; }
+.ent-film { border-radius: 16px; }
+.ent-play, .ent-film--wide .ent-play { right: 14px; top: 14px; width: 48px; height: 48px; }
+
+/* The apps it connects to, passing in one line. */
+.ent-marquee { margin: 4px calc(-1 * var(--gutter)) 0; margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); padding: 18px 0 22px; border-block: 1px solid var(--hair); }
+.ent-marquee-k { padding-inline: var(--gutter); margin-bottom: 12px; font-size: 12.5px; font-weight: 550; color: var(--muted); }
+.ent-marquee-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.ent-marquee-track { display: flex; width: max-content; animation: ent-marquee 46s linear infinite; }
+.ent-marquee ul { display: flex; flex: none; gap: 34px; margin: 0; padding: 0 17px; list-style: none; }
+.ent-marquee li { font-size: 16px; font-weight: 640; letter-spacing: -0.015em; color: rgba(28, 42, 51, 0.72); white-space: nowrap; }
+@keyframes ent-marquee { to { transform: translateX(-50%); } }
+
+/* ---- The worked examples ------------------------------------------------- */
+.cd-demos { gap: 18px; }
+.cd-tabs { align-self: stretch; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); gap: 8px; background: none; border-radius: 0; max-width: none; scroll-padding-inline: var(--gutter); }
+.cd-tabs button { min-height: 38px; padding: 0 16px; font-size: 14.5px; background: var(--card); color: var(--ink-soft); box-shadow: 0 0 0 1px var(--hair); }
+.cd-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.cd-panel { gap: 16px; }
+.cd-intro { font-size: 17px; line-height: 1.45; color: var(--ink); font-weight: 550; }
+.cd-stage--app { gap: 22px; }
+.cd-app--fit .cd-canvas { border-radius: 14px; box-shadow: var(--shadow); }
+.cd-loop { padding: 20px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); gap: 8px; }
+/* The loop waits a little less faintly in its card, so the card never reads as switched off. */
+.cd-anim .cd-beat:not(.cd-return):not(.on), .cd-anim .cd-step:not(.on) { opacity: 0.38; }
+.cd-lead { font-size: 15.5px; }
+.cd-loop .ent-statement { font-size: 20px; max-width: none; }
+.cd-loop-body { margin-top: 12px; }
+.cd-pill { background: rgba(28, 42, 51, 0.06); font-size: 14.5px; }
+.cd-step--rule .cd-pill { background: var(--sea); color: var(--paper); box-shadow: none; }
+.cd-step--rule .cd-pill .ent-tick { border-color: currentColor; }
+.cd-why { font-size: 13px; line-height: 1.55; }
+
+/* ---- The dark band: security, on the home page --------------------------- */
+.ent-band {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 34px;
+  margin: 30px calc(-1 * var(--gutter)) 34px; margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px)));
+  padding: 64px max(24px, var(--gutter)) 60px; text-align: center; color: var(--paper);
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(75, 144, 163, 0.32), rgba(75, 144, 163, 0) 70%),
+    radial-gradient(70% 50% at 100% 100%, rgba(47, 90, 102, 0.5), rgba(47, 90, 102, 0) 72%),
+    #17232b;
+}
+.ent-band h2 { font-size: clamp(25px, 7.2vw, 31px); line-height: 1.14; letter-spacing: -0.03em; font-weight: 600; max-width: 15ch; text-wrap: balance; }
+.ent-band-grid { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+.ent-band-grid li { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ent-band-grid svg { width: 54px; height: 54px; padding: 14px; border-radius: 50%; fill: none; stroke: #a8d5e0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: rgba(156, 203, 216, 0.1); box-shadow: inset 0 0 0 1px rgba(156, 203, 216, 0.22); }
+.ent-band-grid b { font-size: 15px; line-height: 1.3; font-weight: 600; max-width: 13ch; text-wrap: balance; }
+.ent-btn--ghost { align-self: stretch; background: rgba(246, 244, 239, 0.08); color: var(--paper); box-shadow: inset 0 0 0 1px rgba(246, 244, 239, 0.28); }
+.ent-band .ent-btn--ghost { width: 100%; max-width: 380px; align-self: center; }
+
+/* ---- Connections --------------------------------------------------------- */
+.hub { gap: 12px; margin-top: 2px; }
+.hub-core { border-radius: 16px; background: var(--card); }
+.hub-nodes { gap: 8px; padding-left: 44px; }
+.hub-node { padding: 12px 14px; border-radius: 13px; background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
+.hub-node h4 { font-size: 11.5px; letter-spacing: 0.1em; }
+.hub-node--any { background: transparent; box-shadow: none; }
+
+/* ---- The growth chart ---------------------------------------------------- */
+.ent-charts { margin-top: 0; }
+.ent-chart { gap: 14px; }
+.ent-chart-title { font-size: 16px; font-weight: 620; }
+.ent-chart-frame { border-radius: 16px; background: var(--card); padding: 12px 6px 4px; }
+.ent-chart .ent-body { font-size: 16px; }
+
+/* ---- The design partner offer and the other dark cards ------------------- */
+.ent-cta {
+  margin-block: 16px 8px; padding: 36px 24px 34px; border-radius: 22px; gap: 18px; align-items: stretch;
+  background: radial-gradient(110% 70% at 100% 0%, rgba(75, 144, 163, 0.34), rgba(75, 144, 163, 0) 68%), #17232b;
+}
+.ent-cta .ent-badge { align-self: flex-start; font-size: 13px; padding: 6px 12px; }
+.ent-cta h2 { font-size: clamp(26px, 7.4vw, 32px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 640; }
+.ent-points { gap: 0; }
+.ent-points li { padding: 12px 0 12px 28px; border-top: 1px solid rgba(246, 244, 239, 0.12); font-size: 16.5px; }
+.ent-points li::before { top: calc(12px + 0.42em); }
+.ent-cta .ent-actions .ent-btn { flex: 1 1 0; }
+
+/* ---- The footer ---------------------------------------------------------- */
+.ent-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 36px; padding-block: 36px calc(36px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--hair); font-size: 13.5px; }
+.ent-foot .ent-foot-brand { justify-self: start; color: var(--ink); }
+.ent-foot-brand svg { width: 28px; height: 28px; }
+.ent-foot .ent-sep { display: none; }
+.ent-foot-site { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; padding: 0; }
+.ent-foot-site a { display: flex; align-items: center; min-height: 40px; font-size: 15.5px; font-weight: 550; color: var(--ink-soft); }
+.ent-foot-legal { display: flex; gap: 20px; }
+.ent-foot-legal a { text-decoration: none; padding: 6px 0; }
+
+/* ---- Platform ------------------------------------------------------------ */
+.ent-hero--tight { padding-block: 26px 22px; gap: 14px; }
+.ent-films { padding-block: 0 20px; }
+.ent-flow { gap: 12px; margin-top: 4px; }
+.ent-flow > li { gap: 14px; padding: 20px 20px 22px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.ent-flow .ent-step { align-self: auto; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: 18px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 640; }
+.ent-flow-t { gap: 6px; }
+.ent-flow-t p { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.ent-flow img { border-radius: 10px; box-shadow: 0 0 0 1px var(--hair); }
+.ent-map { margin: 2px 0 6px; }
+.ent-pills--workers li { font-size: 15px; padding: 8px 15px; background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
+.ent-callout { font-size: 16px; border-radius: 14px; box-shadow: none; }
+
+/* ---- Studio -------------------------------------------------------------- */
+.ent-phases { gap: 12px; }
+.ent-phases > li { gap: 12px; }
+.ent-step { font-size: 12.5px; padding: 4px 11px; }
+.ent-phases--light h4 { font-size: 18px; letter-spacing: -0.015em; }
+
+/* ---- Pricing ------------------------------------------------------------- */
+.ent-price-h { margin: 0 0 10px 2px; font-size: 12px; letter-spacing: 0.1em; color: var(--sea); }
+.ent-price { padding: 2px 18px; border-top: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+.ent-price > li { padding: 16px 0; border-bottom-color: var(--hair); }
+.ent-price > li:last-child { border-bottom: 0; }
+.ent-price + .ent-price-h { margin-top: 30px; }
+.ent-price-k b { font-size: 16.5px; letter-spacing: -0.01em; }
+.ent-price-v { font-size: 19px; letter-spacing: -0.02em; }
+
+/* ---- Security: each rule as an icon and a line, not a box ---------------- */
+.ent-secgrid { gap: 0; margin-top: 4px; }
+.ent-secgrid li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 20px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--hair); }
+.ent-secgrid svg { grid-row: 1 / span 2; width: 40px; height: 40px; padding: 9px; margin: 0; border-radius: 11px; background: var(--sea-soft); }
+.ent-secgrid h4 { font-size: 17px; letter-spacing: -0.01em; align-self: center; min-height: 40px; display: flex; align-items: center; }
+.ent-secgrid p { grid-column: 2; font-size: 15.5px; line-height: 1.5; color: var(--muted); margin-top: -4px; }
+.ill-cloud { border-radius: 18px; }
+
+/* ---- About --------------------------------------------------------------- */
+.ent-principles { gap: 0; }
+.ent-principles li { padding: 22px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--hair); }
+.ent-principles h3 { letter-spacing: -0.015em; }
+.ent-founder-photo { max-width: 120px; }
+
+/* ---- A screen between a phone and a desktop ------------------------------ */
+/* The column stops growing at 640px and sits in the middle; the header, the
+   hero's wash, the app names and the dark band still run edge to edge. */
+@media (min-width: 600px) {
+  body { overflow-x: clip; }
+  main, .ent-foot { max-width: 640px; }
+  .ent-top { padding-inline: max(20px, calc((100vw - 600px) / 2)); }
+  .ent-hero--lead::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+  .ent-marquee, .ent-band { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+  .ent-marquee-k { padding-inline: calc(50vw - 300px); }
+}
+/* The hub keeps its phone shape, a spine down the left, up to the desktop
+   layout (enterprise.css turns it into a wheel from 720px). */
+@media (min-width: 720px) {
+  .hub { --hub-layout: spine; display: flex; margin-top: 2px; }
+  .hub-nodes { display: flex; }
+  .hub-core { flex-direction: row; gap: 12px; width: auto; height: auto; padding: 10px 18px 10px 10px; justify-content: flex-start; border-radius: 16px; text-align: left; align-self: flex-start; box-shadow: var(--shadow); }
+  .hub-mark svg { width: 44px; height: 44px; }
+  .hub-node { gap: 4px; padding: 12px 14px; }
+  .hub-apps { font-size: 15px; line-height: 1.45; }
+}
+/* ---- The narrowest phones ------------------------------------------------ */
+@media (max-width: 359px) {
+  .ent-top { gap: 8px; }
+  .ent-top-m { gap: 6px; }
+  .ent-top .ent-top-cta { padding: 0 11px; font-size: 13px; }
+  .ent-brand { gap: 7px; }
+  .ent-brand svg { width: 26px; height: 26px; }
+  .ent-brand span { font-size: 16px; }
+  .ent-cta { padding-inline: 20px; }
+  .ent-cta .ent-btn { padding: 0 14px; font-size: 15px; }
+  .ent-say, .ent-h, .ent-statement { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ent-menu-panel, .ent-menu-nav a, .ent-status .ent-dot::after { animation: none; }
+  .ent-marquee-track { animation: none; }
+  .ent-marquee-view { overflow-x: auto; scrollbar-width: none; }
+  .ent-marquee ul[aria-hidden] { display: none; }
+}

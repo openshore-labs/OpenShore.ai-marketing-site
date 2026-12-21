@@ -1137,3 +1137,15 @@ html { scroll-padding-top: 64px; }
 .ent-studio-steps .ent-checks { margin: 0; padding: 0; gap: 7px; font-size: 15.5px; line-height: 1.45; }
 .ent-studio-steps .ent-checks li { padding-left: 24px; }
 .ent-studio-steps .ent-checks li::before { left: 2px; width: 10px; height: 5.5px; border-left-width: 2px; border-bottom-width: 2px; }
+
+/* ---- Shared by the phone layout (2026-12-21) ----------------------------- */
+/* A section's title as a claim and what backs it: the two sit in one wrapper
+   the phone sheet (mobile.css) runs together as one sentence. On a desktop
+   the wrapper is not there at all, so they stack as they always have. The
+   pieces that exist only for the phone layout (.m-only: the header's menu,
+   the hero's status line, the app names passing by, the home page's dark
+   band) stay off a desktop. */
+.ent-say { display: contents; }
+.ent-link { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; font-size: 16px; font-weight: 600; color: var(--sea); text-decoration: none; }
+.ent-chev { flex: none; }
+@media (min-width: 760px) { .m-only { display: none !important; } }

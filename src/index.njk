@@ -16,7 +16,7 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
     line that sat under the film came off the site on 2026-11-24 (founder);
     its words are kept in src/_data/growWithUs.js. -#}
 {%- set contact = site.enterpriseContact -%}
-      <section class="ent-hero">
+      <section class="ent-hero ent-hero--lead">
         {#- The opening (founder, 2026-11-20; laid side by side 2026-11-24 after
             a founder's cold read: the film should show above the fold, and
             there should be one clear next step). On a laptop the picture
@@ -37,7 +37,11 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
           </div>
           <div class="ent-hero-copy">
             <div class="ent-hero-text">
-            <h1 class="ent-h1--wide"><span class="ent-h1-a">Grow your business, not your headcount.</span></h1>
+            {#- On a phone the header's status pill stands here, over the
+                headline (2026-12-21); the second half of the headline takes
+                the sea colour there. -#}
+            <a class="ent-status m-only" href="/pricing/#design-partners"><span class="ent-dot" aria-hidden="true"></span>Piloting now. Design with us.<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <h1 class="ent-h1--wide"><span class="ent-h1-a">Grow your business, <span class="ent-h1-b">not your headcount.</span></span></h1>
             <p class="ent-lede">AI agents built by domain experts to work alongside your teams in sales ops, finance, supply chain, and more. They share one context across every app you use and run on any AI model. All on a private server in your own cloud.</p>
             </div>
           </div>
@@ -46,10 +50,28 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
           <img src="/enterprise/promo-poster.jpg?v={{ rev.entPromoPoster }}" alt="" width="960" height="540" loading="lazy" decoding="async" />
           <span class="ent-play" aria-hidden="true"><svg viewBox="0 0 14 16" width="14" height="16"><path d="M1.5 1.2v13.6L13 8z" fill="currentColor" /></svg></span>
         </a>
+        {#- A phone shows these two right under the paragraph, above the
+            film (2026-12-21); a desktop hides the row, as before. -#}
         <div class="ent-actions">
           <a class="ent-btn ent-btn--primary" href="/pricing/#design-partners">Become a design partner</a>
+          <a class="ent-link" href="/enterprise/platform/">See the platform<svg class="ent-chev" viewBox="0 0 8 14" width="7" height="12" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </section>
+
+      {#- The apps OpenShore connects to, passing in one line (2026-12-21,
+          phones only): the names from src/_data/connections.js, no logos.
+          The second list is the same names again so the line loops; with
+          Reduce Motion it stands still and scrolls by hand. -#}
+      <div class="ent-marquee m-only">
+        <p class="ent-marquee-k">Connects out of the box to</p>
+        <div class="ent-marquee-view">
+          <div class="ent-marquee-track">
+{%- for pass in [0, 1] %}
+            <ul role="list"{% if pass %} aria-hidden="true"{% endif %}>{% for g in connections %}{% for item in g.items %}<li>{{ item }}</li>{% endfor %}{% endfor %}</ul>
+{%- endfor %}
+          </div>
+        </div>
+      </div>
 
       {#- What OpenShore is, in plain English (founder, 2026-11-30): the
           founder's party pitch, three beats, right under the opening and
@@ -57,6 +79,7 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
           watches one work. -#}
       <section class="ent-sec" aria-labelledby="what-h">
         <h2 class="ent-eyebrow" id="what-h">What OpenShore is</h2>
+        <div class="ent-say"><h3 class="ent-h">Your team and expert AI agents, working as one.</h3> <p class="ent-body">One workspace for chat, projects, tasks and AI, connected to every app you use.</p></div>
         <div class="ent-three ent-two">
           <div class="ent-card">
             <h3>One place to work.</h3>
@@ -86,11 +109,14 @@ pageDescription: "OpenShore gives your team AI agents built by domain experts fo
     a zoom back out. -#}
 {%- set demoApp = true -%}
 {% include "ent-demos.njk" %}
+{% include "ent-trust-band.njk" %}
 {% include "ent-connections.njk" %}
+{% include "ent-growth.njk" %}
 
 {% include "ent-partner.njk" %}
 
       <script src="/enterprise/commission.js?v={{ rev.entCommission }}" defer></script>
       <script src="/enterprise/hub.js?v={{ rev.entHub }}" defer></script>
+      <script src="/enterprise/charts.js?v={{ rev.entCharts }}" defer></script>
       <script src="/enterprise/orbit.js?v={{ rev.entOrbit }}" defer></script>
       <script src="/enterprise/film-embed.js?v={{ rev.entFilmEmbed }}" defer></script>

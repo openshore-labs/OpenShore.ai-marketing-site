@@ -1,0 +1,13 @@
+{#- The home page's dark band on a phone (founder, 2026-12-21): the Security
+    page's headline and the first four of its cards' titles
+    (src/_data/secPoints.js), with the way to the full page. It adds no claim
+    of its own. Phones only (.m-only); a desktop keeps Security on its tab. -#}
+      <section class="ent-band m-only" aria-labelledby="band-h">
+        <h2 id="band-h">Your data stays yours, on a private server in your own cloud.</h2>
+        <ul class="ent-band-grid" role="list">
+{%- for c in secPoints %}{% if c.band %}
+          <li><svg viewBox="0 0 24 24" aria-hidden="true">{{ c.icon | safe }}</svg><b>{{ c.title }}</b></li>
+{%- endif %}{% endfor %}
+        </ul>
+        <a class="ent-btn ent-btn--ghost" href="/security/">Security and privacy</a>
+      </section>
