@@ -321,7 +321,13 @@ platform) and the headline with it. On every screen:
   agents that work alongside your team.", to say plainly that people build
   them). Experts build their agents and publish its updates; they do not
   manage the work inside a customer's company, so copy does not say
-  "managed by". The marketplace section under it is titled
+  "managed by". The paragraph under it no longer repeats the headline: it
+  names the marketplace, the functions, the multiplayer AI workspace and
+  that it is open to design partners. "Grow your business, not your
+  headcount." is the title of the closing offer (it replaced "Build the
+  future of your business."): the promise, once the reader knows the
+  product. It is also the home page's link preview title (`pageOgTitle`,
+  read by `og:title`); the browser tab and search title keep the tagline. The marketplace section under it is titled
   "Pick the agents your team needs." so "expert" is not said twice. The
   paragraph under it names the marketplace, the multiplayer AI workspace and
   that it is open now to design partners. "Grow your business, not your
