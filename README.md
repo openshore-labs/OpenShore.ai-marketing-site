@@ -315,10 +315,13 @@ marketplace, and the multiplayer AI workspace is where the agents live. This
 replaces the 2026-11-24 bet above (sell the agents, do not pitch the
 platform) and the headline with it. On every screen:
 
-- **The headline** is "Expert AI agents that work alongside your team."
-  (founder, 2026-12-21; it replaced "AI agents built by the experts who do
-  the job.", which left open whose job, and said how the agents are made
-  rather than what a team gets). The marketplace section under it is titled
+- **The headline** is "AI agents built by real experts, working alongside
+  your team." (founder, 2026-12-21; it replaced "AI agents built by the
+  experts who do the job.", which left open whose job, and then "Expert AI
+  agents that work alongside your team.", to say plainly that people build
+  them). Experts build their agents and publish its updates; they do not
+  manage the work inside a customer's company, so copy does not say
+  "managed by". The marketplace section under it is titled
   "Pick the agents your team needs." so "expert" is not said twice. The
   paragraph under it names the marketplace, the multiplayer AI workspace and
   that it is open now to design partners. "Grow your business, not your
